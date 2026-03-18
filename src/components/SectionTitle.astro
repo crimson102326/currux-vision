@@ -1,12 +1,14 @@
 ---
+import { cn } from '../lib/utils';
+
 interface Props {
   text: string;
-  class?: string;
+  className?: string;
 }
 
-const { text, class: className } = Astro.props;
+const { text, className } = Astro.props;
 ---
 
-<h2 class:list={['font-inter font-semibold text-[64px] leading-[110%] tracking-[-0.02em] text-black', className]}>
+<h2 class={cn('font-inter font-semibold text-[64px] leading-[110%] tracking-[-0.02em] text-black', className)}>
   {text}
 </h2>

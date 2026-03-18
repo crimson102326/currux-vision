@@ -8,7 +8,7 @@ interface Props {
 const { title, description, delay } = Astro.props;
 ---
 
-<div class:list={["w-[290px] min-h-[378px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once", delay && `motion-delay-${delay}`]}>
+<div class:list={["w-[290px] min-h-[378px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half", delay && `motion-delay-${delay}`]}>
   <h3 class="font-montserrat font-medium text-[32px] leading-none tracking-[-0.02em] text-black">
     {title}
   </h3>

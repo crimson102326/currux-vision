@@ -10,7 +10,7 @@ interface Props {
 const { title, description, imageWidth = 306, imageHeight = 200, delay } = Astro.props;
 ---
 
-<div class:list={["w-[386px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once", delay && `motion-delay-${delay}`]}>
+<div class:list={["w-[386px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half", delay && `motion-delay-${delay}`]}>
   <div class="rounded-lg bg-muted" style={`width: ${imageWidth}px; height: ${imageHeight}px;`}></div>
   <h3 class="mt-6 font-montserrat text-[36px] font-medium leading-tight tracking-[-0.02em] text-black">
     {title}
