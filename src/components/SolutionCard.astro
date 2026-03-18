@@ -2,13 +2,13 @@
 interface Props {
   title: string;
   description: string;
-  delay?: string;
+  delay?: number;
 }
 
-const { title, description, delay } = Astro.props;
+const { title, description, delay = 0 } = Astro.props;
 ---
 
-<div class:list={["w-[290px] min-h-[378px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half", delay && `motion-delay-${delay}`]}>
+<div style={`--item-delay: ${delay}ms`} class="opacity-0 intersect:opacity-100 w-[290px] min-h-[378px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]">
   <h3 class="font-montserrat font-medium text-[32px] leading-none tracking-[-0.02em] text-black">
     {title}
   </h3>
