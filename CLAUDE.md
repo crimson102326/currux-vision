@@ -20,11 +20,12 @@
 ## Styling Rules
 
 - **All design system styles must be enforced through Tailwind utility classes**
-- **Always use design system colors defined in the Tailwind config** — never use arbitrary color values (`text-[#abc123]`). The only exceptions are `black` and `white`
+- **Always use design system colors defined in the CSS theme** — never use arbitrary color values (`text-[#abc123]`). The only exceptions are `black` and `white`
 - No inline `style` attributes unless dynamic values require it
 - No separate CSS files per component — use Tailwind classes
-- Global CSS is limited to: Tailwind base/components/utilities layers, CSS custom properties for the design system (colors, spacing, typography)
+- Global CSS is limited to: `@import "tailwindcss"`, `@theme inline` block for design tokens, CSS custom properties
 - Use shadcn/ui theme tokens (CSS variables) for colors, borders, and radii
+- Tailwind v4 uses CSS-first config — no JS config file. Plugins registered via `@plugin` / `@import` in `src/styles/globals.css`
 
 ## Animations
 
@@ -35,8 +36,9 @@ All animations are handled by `tailwindcss-motion` (Rombo). **No custom `@keyfra
 - Add `intersect-once` to prevent re-triggering on subsequent scrolls
 - `Observer.start()` is initialized in the base layout
 
-Tailwind config:
-  plugins: [require('tailwindcss-motion'), require('tailwindcss-intersect')]
+CSS config (`src/styles/globals.css`):
+  @plugin "tailwindcss-motion";
+  @import "tailwindcss-intersect";
 
 Base layout script:
   import { Observer } from 'tailwindcss-intersect'; Observer.start();
@@ -45,12 +47,19 @@ Example:
   <div class="intersect:motion-preset-fade-lg intersect-once">Content</div>
 
 ## Component Conventions
-
+- Shared/repeatable parts must be extracted as components. 
 - Astro components (`.astro`) for static content — preferred by default
 - React components (`.tsx`) only when using shadcn/ui or client-side state is needed
 - Keep React islands small and focused — don't wrap entire pages in React
+Shared components:
 - shadcn components live in `src/components/ui/`
 - Astro components live in `src/components/`
+Standardized UI components:
+- Use `SectionTitle` and `SectionSubtitle` for all section headings — don't repeat heading styles inline
+- Use `PrimaryButton` for all CTA buttons — don't duplicate button styles across components
+- Repeatable UI patterns (section titles, subtitles, buttons) must be extracted into standardized Astro components
+Page specific components:
+- In case component is only used in one place, but better to keep it extracted for readability of the code, you place it in (directory)/components
 
 ## Project Structure
 
@@ -61,3 +70,6 @@ src/
   pages/            # Route pages
   styles/           # Global CSS (tailwind base + design tokens)
   lib/              # Utilities
+
+
+IMPORTANT: Some styles I will send directly from figma, it is not necessary to copy paste everything, only apply styles that are needed to achieve the expected visual result. 

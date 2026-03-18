@@ -1,0 +1,16 @@
+---
+interface Props {
+  href?: string;
+  text: string;
+  class?: string;
+}
+
+const { href = '#', text, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['inline-flex items-center justify-center rounded-xl bg-white px-4 py-3 gap-2 font-inter font-medium text-[18px] leading-[145%] tracking-[-0.005em] text-heading', className]}
+>
+  {text}
+</a>

@@ -1,17 +1,67 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ValueModules from '../components/ValueModules.astro';
+import CTACard from '../components/CTACard.astro';
+import VideoCarousel from '../components/VideoCarousel.tsx';
+import ProvenInField from '../components/ProvenInField.astro';
+import SolutionModules from '../components/SolutionModules.astro';
+import FeatureCard from '../components/FeatureCard.astro';
 
+const FEATURES = [
+  {
+    title: "Why Currux Vision Outperforms Traditional and Modern Sensors",
+    description: "Currux Vision moves beyond pixel-based motion cues by using AI models that track hundreds of object-level features—shape, texture, motion, and spatial consistency over time. The result is reliable detection across glare, low light, and challenging conditions, proven in real-world deployments.",
+    buttonText: "Learn More",
+    imageSrc: "/images/features/ai-detection.png",
+  },
+  {
+    title: "Upgrade Legacy Cameras to Smart Detection",
+    description: "Transform existing traffic cameras into intelligent detection systems. Currux Vision integrates seamlessly with legacy infrastructure, eliminating the need for costly full-system replacements while delivering modern AI-powered capabilities.",
+    buttonText: "Learn More",
+    imageSrc: "/images/features/legacy-cameras.png",
+  },
+  {
+    title: "Reliable Detection in Harsh Weather",
+    description: "Rain, fog, snow, or glare—Currux Vision maintains consistent detection accuracy where traditional sensors fail. Our AI models are trained on diverse real-world conditions to ensure reliable performance year-round.",
+    buttonText: "Learn More",
+    imageSrc: "/images/features/harsh-weather.png",
+  },
+  {
+    title: "Field-Focused Technical Training",
+    description: "Our hands-on training programs equip traffic engineers and technicians with the skills to deploy, configure, and maintain Currux Vision systems. From installation to advanced troubleshooting, we ensure your team is fully prepared.",
+    buttonText: "Learn More",
+    imageSrc: "/images/features/technical-training.png",
+  },
+  {
+    title: "Adaptive Signal Coordination",
+    description: "Currux Vision enables real-time corridor-level signal coordination, dynamically adjusting timing plans based on actual traffic conditions. Reduce stops, minimize delays, and improve traffic flow across entire corridors.",
+    buttonText: "Learn More",
+    imageSrc: "/images/features/corridor-control.png",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="CRXVSN">
+  <Navbar />
+  <Hero />
+  <ValueModules />
+  <CTACard
+    headline="Compact, robust, and fully plug-and-play, designed to fit seamlessly into any traffic cabinet"
+    buttonText="Learn More"
+    imageSrc="/images/currux-vision-g3-back.png"
+  />
+  <VideoCarousel client:visible />
+  <ProvenInField />
+  <SolutionModules />
+  {FEATURES.map((feature, i) => (
+    <FeatureCard
+      title={feature.title}
+      description={feature.description}
+      buttonText={feature.buttonText}
+      imageSrc={feature.imageSrc}
+      imagePosition={i % 2 === 0 ? 'right' : 'left'}
+    />
+  ))}
+</Layout>
