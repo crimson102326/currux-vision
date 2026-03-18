@@ -5,8 +5,9 @@ import Hero from '../components/Hero.astro';
 import ValueModules from '../components/ValueModules.astro';
 import CTACard from '../components/CTACard.astro';
 import VideoCarousel from '../components/VideoCarousel.tsx';
-import SectionTitle from '../components/SectionTitle.astro';
-import SectionSubtitle from '../components/SectionSubtitle.astro';
+import Section from '../components/section/section.astro';
+import SectionTitle from '../components/section/section-title.astro';
+import SectionSubtitle from '../components/section/section-subtitle.astro';
 import SolutionModules from '../components/SolutionModules.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 
@@ -54,11 +55,11 @@ const FEATURES = [
     imageSrc="/images/currux-vision-g3-back.png"
   />
   <VideoCarousel client:visible />
-  <section class="opacity-0 intersect:opacity-100 mx-auto max-w-[1280px] pt-[120px] pb-[80px] px-16 text-center intersect:motion-translate-y-in-25 intersect:motion-opacity-in-0 intersect:motion-duration-700 intersect-once intersect-half">
+  <Section>
     <SectionTitle text="Proven in the Field" />
     <SectionSubtitle text="Success stories highlighting integration with legacy infrastructure, system reliability and actionable analytics." />
-  </section>
-  <SolutionModules />
+    <SolutionModules />
+  </Section>
   {FEATURES.map((feature, i) => (
     <FeatureCard
       title={feature.title}
