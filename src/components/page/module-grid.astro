@@ -1,0 +1,13 @@
+---
+interface Props {
+  className?: string;
+}
+
+const { className } = Astro.props;
+---
+
+<div class="mx-auto max-w-[1280px] px-16 intersect:motion-translate-y-in-25 intersect:motion-opacity-in-0 intersect:motion-duration-700 intersect-once intersect-half">
+  <div class="grid grid-cols-4 gap-4">
+    <slot />
+  </div>
+</div>
