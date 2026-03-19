@@ -9,10 +9,10 @@ const { title, description, delay = 0 } = Astro.props;
 ---
 
 <div style={`--item-delay: ${delay}ms`} class="opacity-0 intersect:opacity-100 w-[290px] min-h-[378px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]">
-  <h3 class="font-montserrat font-medium text-[32px] leading-none tracking-[-0.02em] text-black">
+  <h3 class="font-inter font-medium text-[32px] leading-none tracking-[-0.02em] text-heading">
     {title}
   </h3>
-  <p class="mt-4 font-montserrat font-normal text-[18px] leading-[120%] tracking-[-0.04em] text-black">
+  <p class="mt-4 font-inter font-normal text-[18px] leading-[120%] tracking-[-0.04em] text-body-warm">
     {description}
   </p>
 </div>

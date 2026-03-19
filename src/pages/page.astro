@@ -9,7 +9,7 @@ import Section from '../components/section/section.astro';
 import SectionTitle from '../components/section/section-title.astro';
 import SectionSubtitle from '../components/section/section-subtitle.astro';
 import ModuleGrid from '../components/page/module-grid.astro';
-import ModuleCell from '../components/page/module-cell.astro';
+import SolutionCard from '../components/SolutionCard.astro';
 import VideoCarousel from '../components/VideoCarousel.tsx';
 
 const FEATURE_CARDS = [
@@ -17,41 +17,49 @@ const FEATURE_CARDS = [
     title: "The Cloud Platform",
     description: "A centralized, cloud-based management hub providing real-time system monitoring, remote configuration, and data analytics across all deployed intersections.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/cloud-platform.png",
   },
   {
     title: "Virtual Traffic Monitoring Center (VTMC)",
     description: "A web-based command center enabling agencies to monitor live intersection feeds, manage alerts, and oversee traffic operations from any location.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/virtual-traffic.png",
   },
   {
     title: "VTMC Data Module",
     description: "An integrated analytics layer within the VTMC that aggregates, visualizes, and exports intersection performance data for informed decision-making.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/vtmc-data.png",
   },
   {
     title: "Advanced Detection Zones",
     description: "Configurable AI-powered detection areas that go beyond standard stop-bar detection, enabling precise vehicle, pedestrian, and cyclist tracking across complex intersection geometries.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/detection-zones.png",
   },
   {
     title: "NTCIP-Based Optimized Signal Timing Recommendations",
     description: "Leverages real-time traffic data and NTCIP standards to generate dynamic signal timing plans, reducing delays and improving intersection throughput.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/signal-timings.png",
   },
   {
     title: "Automatically Generated Reports",
     description: "Scheduled and on-demand reporting that delivers key performance metrics, event summaries, and trend analysis directly to stakeholders without manual effort.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/auto-reports.png",
   },
   {
     title: "Red Extension",
     description: "An intelligent safety feature that extends the red phase when vehicles are detected approaching at unsafe speeds, reducing the risk of red-light violations and collisions.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/red-extension.png",
   },
   {
     title: "Text or Email Event Detection Notifications",
     description: "Instant alerts delivered via text or email when critical traffic events are detected, keeping operators informed and enabling rapid response.",
     buttonText: "Learn More",
+    imageSrc: "/images/page/event-notifications.png",
   },
 ];
 
@@ -89,7 +97,7 @@ const MODULES = [
     />
 
     <HeroImage
-      src="/images/virtual-monitoring-center.png"
+      src="/images/page/virtual-monitoring-center.png"
       alt="Virtual Monitoring Center"
       className="motion-opacity-in-0 motion-duration-1000 motion-delay-[600ms]"
     />
@@ -101,6 +109,7 @@ const MODULES = [
       title={feature.title}
       description={feature.description}
       buttonText={feature.buttonText}
+      imageSrc={feature.imageSrc}
       imagePosition={i % 2 === 0 ? 'right' : 'left'}
     />
   ))}
@@ -110,18 +119,20 @@ const MODULES = [
     <SectionTitle text="Additional, Optional Modules" />
     <SectionSubtitle text="Advanced Capabilities for Deeper Insight — Extend Your Deployment with Specialized Tools for Analytics, AI, and Connected Infrastructure." />
     <img
-      src="/images/picture1.png"
+      src="/images/page/additional-modules.png"
       alt="Additional Modules"
       class="mt-12 w-full rounded-2xl object-cover"
     />
   </Section>
 
   <!-- C: 4×3 Module Grid -->
-  <ModuleGrid>
-    {MODULES.map((mod) => (
-      <ModuleCell title={mod.title} description={mod.description} />
-    ))}
-  </ModuleGrid>
+  <Section>
+    <ModuleGrid>
+      {MODULES.map((mod) => (
+        <SolutionCard title={mod.title} description={mod.description} />
+      ))}
+    </ModuleGrid>
+  </Section>
 
   <!-- D: 2 Feature Cards with images -->
   <FeatureCard
@@ -144,5 +155,7 @@ const MODULES = [
     <SectionTitle text="Training & Configuration Resources" />
     <SectionSubtitle text="Field-Focused Training for Agencies. Access materials designed to help engineers and technicians deploy and configure the system effectively." />
   </Section>
-  <VideoCarousel client:visible />
+  <Section>
+    <VideoCarousel client:visible />
+  </Section>
 </Layout>

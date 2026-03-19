@@ -8,6 +8,6 @@ interface Props {
 const { className } = Astro.props;
 ---
 
-<div class={cn('mx-auto max-w-[1280px] pt-[120px] pb-[80px] px-16 text-center intersect:motion-translate-y-in-25 intersect:motion-opacity-in-0 intersect:motion-duration-700 intersect-once intersect-half', className)}>
+<div class={cn('opacity-0 intersect:opacity-100 mx-auto max-w-[1280px] pt-[120px] pb-[80px] text-center intersect:motion-preset-blur-up-sm intersect:motion-duration-700 intersect-once intersect-half', className)}>
   <slot />
 </div>

@@ -6,47 +6,27 @@ import {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
-  type CarouselApi,
 } from "@/components/ui/carousel";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const VIDEOS = ["oN1UgbBmz1s", "cEP2HBTjX1I", "_eU-wOzuQRM"];
 
 function VideoCard({
   videoId,
-  isPlaying,
-  onPlay,
-  onStop,
+  onClick,
 }: {
   videoId: string;
-  isPlaying: boolean;
-  onPlay: () => void;
-  onStop: () => void;
+  onClick: () => void;
 }) {
-  if (isPlaying) {
-    return (
-      <div className="w-full h-[400px] rounded-2xl overflow-hidden relative">
-        <iframe
-          className="w-full h-full"
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
-          title="YouTube video player"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-        <button
-          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 hover:bg-black/90 flex items-center justify-center transition-colors z-10"
-          aria-label="Close video"
-          onClick={onStop}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 4L12 12M12 4L4 12" stroke="white" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <div className="w-full h-[400px] rounded-2xl relative overflow-hidden cursor-pointer group" onClick={onPlay}>
+    <div
+      className="w-full h-[400px] rounded-2xl relative overflow-hidden cursor-pointer group"
+      onClick={onClick}
+    >
       <img
         src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
         alt="Video thumbnail"
@@ -72,49 +52,24 @@ function VideoCard({
 }
 
 export default function VideoCarousel() {
-  const [api, setApi] = React.useState<CarouselApi>();
-  const [playingIndex, setPlayingIndex] = React.useState<number | null>(null);
+  const [selectedVideo, setSelectedVideo] = React.useState<string | null>(null);
   const plugin = React.useRef(
     AutoScroll({ speed: 1, stopOnInteraction: false, stopOnFocusIn: false })
   );
-
-  const handlePlay = React.useCallback(
-    (index: number) => {
-      if (!api) return;
-      setPlayingIndex(index);
-      api.scrollTo(index);
-      const autoScroll = api.plugins()?.autoScroll;
-      if (autoScroll) {
-        (autoScroll as unknown as { stop: () => void }).stop();
-      }
-    },
-    [api]
-  );
-
-  const handleStop = React.useCallback(() => {
-    setPlayingIndex(null);
-    const autoScroll = api?.plugins()?.autoScroll;
-    if (autoScroll) {
-      (autoScroll as unknown as { play: () => void }).play();
-    }
-  }, [api]);
 
   return (
     <section className="mx-auto max-w-[1280px] py-8 px-2">
       <Carousel
         opts={{ loop: true, align: "center", dragFree: true }}
         plugins={[plugin.current]}
-        setApi={setApi}
         className="w-full"
       >
         <CarouselContent>
-          {VIDEOS.map((id, index) => (
+          {VIDEOS.map((id) => (
             <CarouselItem key={id} className="basis-1/2">
               <VideoCard
                 videoId={id}
-                isPlaying={playingIndex === index}
-                onPlay={() => handlePlay(index)}
-                onStop={handleStop}
+                onClick={() => setSelectedVideo(id)}
               />
             </CarouselItem>
           ))}
@@ -122,6 +77,29 @@ export default function VideoCarousel() {
         <CarouselPrevious />
         <CarouselNext />
       </Carousel>
+
+      <Dialog
+        open={selectedVideo !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedVideo(null);
+        }}
+      >
+        <DialogContent
+          className="max-w-6xl sm:max-w-6xl p-0 overflow-hidden bg-black border-none"
+          showCloseButton={true}
+        >
+          <DialogTitle className="sr-only">Video player</DialogTitle>
+          {selectedVideo && (
+            <iframe
+              className="w-full aspect-video"
+              src={`https://www.youtube.com/embed/${selectedVideo}?autoplay=1`}
+              title="YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
