@@ -1,0 +1,16 @@
+[Unit]
+Description=Currux Vision Astro preview server
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=__REPO_DIR__
+EnvironmentFile=__ENV_FILE__
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=__BUN_BIN__ run preview -- --host 0.0.0.0 --port 4329
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

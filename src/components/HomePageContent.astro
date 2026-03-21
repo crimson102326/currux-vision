@@ -1,0 +1,59 @@
+---
+import type {HomePageContent} from '@/lib/sanity/home-page';
+
+import CTACard from './CTACard.astro';
+import Hero from './Hero.astro';
+import SolutionModules from './SolutionModules.astro';
+import ValueModules from './ValueModules.astro';
+import VideoCarousel from './VideoCarousel.tsx';
+import FeatureCard from './FeatureCard.astro';
+import Section from './section/section.astro';
+import SectionSubtitle from './section/section-subtitle.astro';
+import SectionTitle from './section/section-title.astro';
+
+interface Props {
+  content: HomePageContent;
+}
+
+const { content } = Astro.props;
+---
+
+<Hero
+  title={content.hero.title}
+  subtitle={content.hero.subtitle}
+  description={content.hero.description}
+  imageSrc={content.hero.imageSrc}
+  imageAlt={content.hero.imageAlt}
+/>
+
+<ValueModules items={content.valueCards} />
+
+<CTACard
+  headline={content.ctaSection.headline}
+  buttonText={content.ctaSection.buttonLabel}
+  buttonHref={content.ctaSection.buttonHref}
+  imageSrc={content.ctaSection.imageSrc}
+  alt={content.ctaSection.imageAlt}
+/>
+
+<Section>
+  <VideoCarousel client:visible />
+</Section>
+
+<Section>
+  <SectionTitle text={content.fieldSection.title} />
+  <SectionSubtitle text={content.fieldSection.subtitle} />
+  <SolutionModules items={content.solutionCards} />
+</Section>
+
+{content.featureCards.map((feature, index) => (
+  <FeatureCard
+    title={feature.title}
+    description={feature.description}
+    buttonText={feature.buttonLabel}
+    buttonHref={feature.buttonHref}
+    imageSrc={feature.imageSrc}
+    alt={feature.imageAlt}
+    imagePosition={index % 2 === 0 ? 'right' : 'left'}
+  />
+))}

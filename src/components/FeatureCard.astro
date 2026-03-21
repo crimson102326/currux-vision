@@ -5,12 +5,13 @@ interface Props {
   title: string;
   description: string;
   buttonText: string;
+  buttonHref?: string;
   imagePosition?: 'left' | 'right';
   imageSrc?: string;
   alt?: string;
 }
 
-const { title, description, buttonText, imagePosition = 'right', imageSrc, alt = '' } = Astro.props;
+const { title, description, buttonText, buttonHref = '#', imagePosition = 'right', imageSrc, alt = '' } = Astro.props;
 ---
 
 <section class:list={["opacity-0 intersect:opacity-100 mx-auto max-w-[1280px] intersect:motion-duration-700 intersect-once intersect-half", imagePosition === 'right' ? 'intersect:motion-preset-blur-left-md' : 'intersect:motion-preset-blur-right-md']}>
@@ -22,7 +23,7 @@ const { title, description, buttonText, imagePosition = 'right', imageSrc, alt =
       <p class="mt-6 font-inter font-medium text-[20px] leading-[145%] tracking-[-0.005em] text-body-warm">
         {description}
       </p>
-      <PrimaryButton text={buttonText} className="mt-8" />
+      <PrimaryButton href={buttonHref} text={buttonText} className="mt-8" />
     </div>
     <div class="flex-1">
       {imageSrc ? (

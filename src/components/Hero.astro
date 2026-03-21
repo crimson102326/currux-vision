@@ -3,22 +3,32 @@ import HeroTitle from './HeroTitle.astro';
 import HeroSubtitle from './HeroSubtitle.astro';
 import HeroDescription from './HeroDescription.astro';
 import HeroImage from './HeroImage.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  description: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+const { title, subtitle, description, imageSrc, imageAlt } = Astro.props;
 ---
 
 <section class="mx-auto max-w-[1280px] px-6 pt-16 text-center">
   <div>
-    <HeroTitle text="Upgrade Your Intersection," className="motion-preset-blur-up-lg motion-duration-700" />
-    <HeroSubtitle text="Not Your Infrastructure" className="motion-preset-blur-up-lg motion-duration-700 motion-delay-200" />
+    <HeroTitle text={title} className="motion-preset-blur-up-lg motion-duration-700" />
+    <HeroSubtitle text={subtitle} className="motion-preset-blur-up-lg motion-duration-700 motion-delay-200" />
   </div>
 
   <HeroDescription
-    text="Vision-Based Multimodal Detection — Seamlessly Integrates with Any Existing or New Cameras and Controllers."
+    text={description}
     className="motion-preset-blur-up-sm motion-duration-700 motion-delay-[400ms]"
   />
 
   <HeroImage
-    src="/images/hero-product.png"
-    alt="CRXVSN Product"
+    src={imageSrc}
+    alt={imageAlt}
     className="motion-opacity-in-0 motion-duration-1000 motion-delay-[600ms]"
   />
 </section>

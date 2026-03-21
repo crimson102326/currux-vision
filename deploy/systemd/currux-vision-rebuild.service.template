@@ -1,0 +1,11 @@
+[Unit]
+Description=Currux Vision content rebuild
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=__REPO_DIR__
+EnvironmentFile=__ENV_FILE__
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=PREVIEW_SERVICE_NAME=currux-vision.service
+ExecStart=__REPO_DIR__/scripts/rebuild-content.sh

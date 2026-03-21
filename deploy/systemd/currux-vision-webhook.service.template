@@ -1,0 +1,16 @@
+[Unit]
+Description=Currux Vision Sanity webhook listener
+After=network.target currux-vision.service
+Wants=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=__REPO_DIR__
+EnvironmentFile=__ENV_FILE__
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=__BUN_BIN__ run scripts/sanity-webhook-listener.ts
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

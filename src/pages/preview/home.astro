@@ -1,0 +1,41 @@
+---
+export const prerender = false;
+
+import HomePageContent from '@/components/HomePageContent.astro';
+import PreviewBanner from '@/components/PreviewBanner.astro';
+import Navbar from '@/components/Navbar.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getHomePageContent } from '@/lib/sanity/home-page';
+import { SANITY_PREVIEW_SECRET } from '@/lib/sanity/env';
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+const secret = Astro.url.searchParams.get('secret');
+const hasSecretMatch = Boolean(secret) && secret === SANITY_PREVIEW_SECRET;
+
+if (!hasSecretMatch) {
+  Astro.response.status = 401;
+}
+
+const content = hasSecretMatch ? await getHomePageContent({ preview: true }) : null;
+---
+
+<Layout title="CRXVSN Preview" noindex>
+  <Navbar />
+  {hasSecretMatch ? (
+    <>
+      <PreviewBanner />
+      <HomePageContent content={content!} />
+    </>
+  ) : (
+    <section class="mx-auto max-w-[1280px] px-6 py-24">
+      <h1 class="font-inter text-[48px] font-semibold leading-[110%] tracking-[-0.02em] text-heading">
+        Preview unavailable
+      </h1>
+      <p class="mt-6 max-w-[840px] font-inter text-[20px] font-medium leading-[145%] tracking-[-0.005em] text-body-warm">
+        This preview URL is missing a valid secret. Add ?secret=YOUR_SANITY_PREVIEW_SECRET to access draft content.
+      </p>
+    </section>
+  )}
+</Layout>
