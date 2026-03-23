@@ -1,101 +1,29 @@
 ---
+export const prerender = false;
+
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import HeroTitle from '../components/HeroTitle.astro';
-import HeroDescription from '../components/HeroDescription.astro';
-import HeroImage from '../components/HeroImage.astro';
-import FeatureCard from '../components/FeatureCard.astro';
-import Section from '../components/section/section.astro';
-import SectionTitle from '../components/section/section-title.astro';
-import SectionSubtitle from '../components/section/section-subtitle.astro';
-import ModuleGrid from '../components/page/module-grid.astro';
-import SolutionCard from '../components/SolutionCard.astro';
-import VideoCarousel from '../components/VideoCarousel.tsx';
+import PlatformPageContent from '../components/PlatformPageContent.astro';
+import PreviewBanner from '@/components/PreviewBanner.astro';
 import {getPlatformPageContent} from '@/lib/sanity/platform-page';
+import {
+  applySanityPreviewHeaders,
+  getPreviewDisableHref,
+  isSanityPreviewEnabled,
+} from '@/lib/sanity/preview';
 
-const content = await getPlatformPageContent();
+const preview = isSanityPreviewEnabled(Astro.cookies);
+
+if (preview) {
+  applySanityPreviewHeaders(Astro.response.headers);
+}
+
+const content = await getPlatformPageContent({preview});
+const previewExitHref = getPreviewDisableHref(Astro.url.pathname);
 ---
 
-<Layout title="CRXVSN — Platform">
+<Layout title="CRXVSN — Platform" noindex={preview}>
   <Navbar />
-
-  <!-- Hero -->
-  <Section className="px-6 pt-16 pb-0">
-    <div>
-      <HeroTitle
-        text={content.hero.title}
-        className="motion-preset-blur-up-lg motion-duration-700"
-      />
-    </div>
-
-    <HeroDescription
-      text={content.hero.description}
-      className="motion-preset-blur-up-sm motion-duration-700 motion-delay-[400ms]"
-    />
-
-    <HeroImage
-      src={content.hero.imageSrc}
-      alt={content.hero.imageAlt}
-      className="motion-opacity-in-0 motion-duration-1000 motion-delay-[600ms]"
-    />
-  </Section>
-
-  <!-- A: 8 Feature Cards -->
-  {content.featureCards.map((feature, i) => (
-    <Section className="pt-0 pb-0">
-      <FeatureCard
-        title={feature.title}
-        description={feature.description}
-        buttonText={feature.buttonLabel}
-        buttonHref={feature.buttonHref}
-        imageSrc={feature.imageSrc}
-        alt={feature.imageAlt}
-        imagePosition={i % 2 === 0 ? 'right' : 'left'}
-      />
-    </Section>
-  ))}
-
-  <!-- B: Additional, Optional Modules Section -->
-  <Section>
-    <SectionTitle text={content.modulesSection.title} />
-    <SectionSubtitle text={content.modulesSection.subtitle} />
-    <img
-      src={content.modulesSection.imageSrc}
-      alt={content.modulesSection.imageAlt}
-      class="mt-12 w-full rounded-2xl object-cover"
-    />
-  </Section>
-
-  <!-- C: 4×3 Module Grid -->
-  <Section>
-    <ModuleGrid>
-      {content.moduleCards.map((mod) => (
-        <SolutionCard title={mod.title} description={mod.description} />
-      ))}
-    </ModuleGrid>
-  </Section>
-
-  <!-- D: 2 Feature Cards with images -->
-  {content.additionalFeatureCards.map((feature, index) => (
-    <Section className="pt-0 pb-0">
-      <FeatureCard
-        title={feature.title}
-        description={feature.description}
-        buttonText={feature.buttonLabel}
-        buttonHref={feature.buttonHref}
-        imageSrc={feature.imageSrc}
-        alt={feature.imageAlt}
-        imagePosition={index % 2 === 0 ? 'right' : 'left'}
-      />
-    </Section>
-  ))}
-
-  <!-- E: Training & Configuration Resources + VideoCarousel -->
-  <Section>
-    <SectionTitle text={content.trainingSection.title} />
-    <SectionSubtitle text={content.trainingSection.subtitle} />
-  </Section>
-  <Section>
-    <VideoCarousel videoIds={content.trainingSection.videoIds} client:visible />
-  </Section>
+  {preview && <PreviewBanner exitHref={previewExitHref} />}
+  <PlatformPageContent content={content} />
 </Layout>

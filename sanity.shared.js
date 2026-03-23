@@ -31,26 +31,10 @@ export function parsePublicSanityEnv(source, sourceName = 'environment') {
 }
 
 export function parseSanityEnv(source, sourceName = 'environment') {
-  const config = {
+  return {
     ...parsePublicSanityEnv(source, sourceName),
     previewToken: readNonEmptyString(source.SANITY_PREVIEW_TOKEN),
-    previewSecret: readNonEmptyString(source.SANITY_PREVIEW_SECRET),
   }
-
-  const missingKeys = [
-    ['SANITY_PREVIEW_TOKEN', config.previewToken],
-    ['SANITY_PREVIEW_SECRET', config.previewSecret],
-  ]
-    .filter(([, value]) => !value)
-    .map(([key]) => key)
-
-  if (missingKeys.length > 0) {
-    throw new Error(
-      `Missing required Sanity environment variables in ${sourceName}: ${missingKeys.join(', ')}.`,
-    )
-  }
-
-  return config
 }
 
 export function getSanityEnvFromProcessEnv() {

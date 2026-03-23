@@ -1,5 +1,6 @@
 import {defineQuery} from 'groq'
 import {createReadClient} from '@/lib/sanity/client'
+import {homePageInitialValue} from '@/lib/sanity/studio/schema-types/home-page'
 
 type ValueCardContent = {
   title: string
@@ -91,6 +92,19 @@ const homePageQuery = defineQuery(`*[_type == "homePage" && _id == "homePage"][0
   }
 }`)
 
+function normalizeHomePageContent(content: HomePageContent): HomePageContent {
+  const fallbackVideoIds = homePageInitialValue.trainingSection.videoIds
+  const normalizedVideoIds =
+    content.trainingSection?.videoIds?.filter((videoId) => typeof videoId === 'string') ?? []
+
+  return {
+    ...content,
+    trainingSection: {
+      videoIds: normalizedVideoIds.length > 0 ? normalizedVideoIds : fallbackVideoIds,
+    },
+  }
+}
+
 export async function getHomePageContent(options?: {preview?: boolean}) {
   const preview = options?.preview ?? false
 
@@ -101,5 +115,5 @@ export async function getHomePageContent(options?: {preview?: boolean}) {
     throw new Error('Missing published Sanity "homePage" document.')
   }
 
-  return content as HomePageContent
+  return normalizeHomePageContent(content as HomePageContent)
 }

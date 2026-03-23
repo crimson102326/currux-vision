@@ -1,0 +1,94 @@
+---
+import type {PlatformPageContent} from '@/lib/sanity/platform-page';
+
+import HeroTitle from './HeroTitle.astro';
+import HeroDescription from './HeroDescription.astro';
+import HeroImage from './HeroImage.astro';
+import FeatureCard from './FeatureCard.astro';
+import Section from './section/section.astro';
+import SectionTitle from './section/section-title.astro';
+import SectionSubtitle from './section/section-subtitle.astro';
+import ModuleGrid from './page/module-grid.astro';
+import SolutionCard from './SolutionCard.astro';
+import VideoCarousel from './VideoCarousel.tsx';
+
+interface Props {
+  content: PlatformPageContent;
+}
+
+const { content } = Astro.props;
+---
+
+<Section className="px-6 pt-16 pb-0">
+  <div>
+    <HeroTitle
+      text={content.hero.title}
+      className="motion-preset-blur-up-lg motion-duration-700"
+    />
+  </div>
+
+  <HeroDescription
+    text={content.hero.description}
+    className="motion-preset-blur-up-sm motion-duration-700 motion-delay-[400ms]"
+  />
+
+  <HeroImage
+    src={content.hero.imageSrc}
+    alt={content.hero.imageAlt}
+    className="motion-opacity-in-0 motion-duration-1000 motion-delay-[600ms]"
+  />
+</Section>
+
+{content.featureCards.map((feature, i) => (
+  <Section className="pt-0 pb-0 text-left">
+    <FeatureCard
+      title={feature.title}
+      description={feature.description}
+      buttonText={feature.buttonLabel}
+      buttonHref={feature.buttonHref}
+      imageSrc={feature.imageSrc}
+      alt={feature.imageAlt}
+      imagePosition={i % 2 === 0 ? 'right' : 'left'}
+    />
+  </Section>
+))}
+
+<Section>
+  <SectionTitle text={content.modulesSection.title} />
+  <SectionSubtitle text={content.modulesSection.subtitle} />
+  <img
+    src={content.modulesSection.imageSrc}
+    alt={content.modulesSection.imageAlt}
+    class="mt-12 w-full rounded-2xl object-cover"
+  />
+</Section>
+
+<Section>
+  <ModuleGrid>
+    {content.moduleCards.map((mod) => (
+      <SolutionCard title={mod.title} description={mod.description} />
+    ))}
+  </ModuleGrid>
+</Section>
+
+{content.additionalFeatureCards.map((feature, index) => (
+  <Section className="pt-0 pb-0 text-left">
+    <FeatureCard
+      title={feature.title}
+      description={feature.description}
+      buttonText={feature.buttonLabel}
+      buttonHref={feature.buttonHref}
+      imageSrc={feature.imageSrc}
+      alt={feature.imageAlt}
+      imagePosition={index % 2 === 0 ? 'right' : 'left'}
+    />
+  </Section>
+))}
+
+<Section>
+  <SectionTitle text={content.trainingSection.title} />
+  <SectionSubtitle text={content.trainingSection.subtitle} />
+</Section>
+<Section>
+  <VideoCarousel videoIds={content.trainingSection.videoIds} client:visible />
+</Section>

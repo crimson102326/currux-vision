@@ -1,4 +1,5 @@
 import {defineConfig} from 'sanity'
+import {defineLocations, presentationTool} from 'sanity/presentation'
 import {structureTool} from 'sanity/structure'
 
 import {contactPageSchemaTypes} from './src/lib/sanity/studio/schema-types/contact-page'
@@ -14,6 +15,48 @@ const {dataset, projectId} = parsePublicSanityEnv(
   publicEnvSource,
   useProcessEnv ? 'process.env' : 'import.meta.env',
 )
+
+const presentationLocations = {
+  homePage: defineLocations({
+    select: {
+      title: 'hero.title',
+    },
+    resolve: (document) => ({
+      locations: [
+        {
+          title: document?.title ?? 'Home Page',
+          href: '/',
+        },
+      ],
+    }),
+  }),
+  platformPage: defineLocations({
+    select: {
+      title: 'hero.title',
+    },
+    resolve: (document) => ({
+      locations: [
+        {
+          title: document?.title ?? 'Platform Page',
+          href: '/page',
+        },
+      ],
+    }),
+  }),
+  contactPage: defineLocations({
+    select: {
+      title: 'address',
+    },
+    resolve: (document) => ({
+      locations: [
+        {
+          title: document?.title ?? 'Contact Page',
+          href: '/contact',
+        },
+      ],
+    }),
+  }),
+}
 
 export default defineConfig({
   name: 'default',
@@ -40,6 +83,18 @@ export default defineConfig({
               .id('contactPage')
               .child(S.document().schemaType('contactPage').documentId('contactPage')),
           ]),
+    }),
+    presentationTool({
+      previewUrl: {
+        initial: '/',
+        previewMode: {
+          enable: '/api/preview/enable',
+          disable: '/api/preview/disable',
+        },
+      },
+      resolve: {
+        locations: presentationLocations,
+      },
     }),
   ],
   schema: {

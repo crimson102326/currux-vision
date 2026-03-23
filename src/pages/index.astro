@@ -1,13 +1,29 @@
 ---
+export const prerender = false;
+
 import HomePageContent from '@/components/HomePageContent.astro';
+import PreviewBanner from '@/components/PreviewBanner.astro';
 import Navbar from '@/components/Navbar.astro';
 import Layout from '@/layouts/Layout.astro';
 import { getHomePageContent } from '@/lib/sanity/home-page';
+import {
+  applySanityPreviewHeaders,
+  getPreviewDisableHref,
+  isSanityPreviewEnabled,
+} from '@/lib/sanity/preview';
 
-const content = await getHomePageContent();
+const preview = isSanityPreviewEnabled(Astro.cookies);
+
+if (preview) {
+  applySanityPreviewHeaders(Astro.response.headers);
+}
+
+const content = await getHomePageContent({ preview });
+const previewExitHref = getPreviewDisableHref(Astro.url.pathname);
 ---
 
-<Layout title="Currux Vision">
+<Layout title="Currux Vision" noindex={preview}>
   <Navbar />
+  {preview && <PreviewBanner exitHref={previewExitHref} />}
   <HomePageContent content={content} />
 </Layout>

@@ -1,6 +1,6 @@
 # CRXVSN Website
 
-Astro marketing site with an embedded Sanity Studio for homepage text and image editing.
+Astro marketing site with an embedded Sanity Studio for singleton page content editing.
 
 ## Commands
 
@@ -13,31 +13,40 @@ Astro marketing site with an embedded Sanity Studio for homepage text and image 
 - `bun run sanity:typegen`
 - `bun run sanity:codegen`
 - `bun run sanity:seed-home-page`
+- `bun run sanity:seed-platform-page`
+- `bun run sanity:seed-contact-page`
 
 ## Sanity Setup
 
 1. Copy `.env.example` to `.env`.
 2. Fill in `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET` from your Sanity project.
-3. Set `SANITY_PREVIEW_TOKEN` and `SANITY_PREVIEW_SECRET` if you want draft preview support.
-4. Set `SANITY_WRITE_TOKEN` if you want to seed the homepage document and upload local images automatically.
+3. Set `SANITY_PREVIEW_TOKEN` if you want draft preview support in Sanity Presentation.
+4. Set `SANITY_WRITE_TOKEN` if you want to seed the singleton documents and upload local images automatically.
 5. Run `bun dev`.
-6. Open `/studio` and create or edit the singleton `Home Page` document.
+6. Open `/studio` and create or edit the singleton page documents.
 
 Sanity env vars are required at startup. `bun dev` and `bun build` will fail fast if any required Sanity env is missing.
 
-## Seed The Home Page
+## Seed Sanity Pages
 
 - Dry run: `bun run sanity:seed-home-page --dry-run`
+- Dry run: `bun run sanity:seed-platform-page --dry-run`
+- Dry run: `bun run sanity:seed-contact-page --dry-run`
 - Apply: `bun run sanity:seed-home-page`
+- Apply: `bun run sanity:seed-platform-page`
+- Apply: `bun run sanity:seed-contact-page`
 
-The seed script uploads the existing homepage images from `public/images/...` to Sanity and creates or replaces the published singleton `homePage` document with the current seed copy and image references.
+The seed scripts upload the existing page images from `public/images/...` to Sanity and create or replace the published singleton page documents with the current seed copy and image references.
 
 ## Preview
 
 - Published homepage: `/`
-- Draft preview homepage: `/preview/home?secret=YOUR_SANITY_PREVIEW_SECRET`
+- Published platform page: `/page`
+- Published contact page: `/contact`
+- Draft preview is available from Sanity Presentation and opens the canonical page routes instead of separate `/preview/*` pages.
+- Presentation enables preview through `/api/preview/enable` and clears it through `/api/preview/disable`.
 
-The main homepage stays prerendered. The preview route is server-rendered and reads draft content using the preview token.
+The page routes are server-rendered so they can switch between published and draft content based on the preview cookie.
 
 ## Droplet Auto Rebuild
 
@@ -65,7 +74,7 @@ Recommended Sanity webhook settings:
 
 - URL: `https://cloud.curruxvision.com/__hooks/currux-vision-rebuild`
 - Method: `POST`
-- Filter: `_type == "homePage"`
+- Filter: `_type in ["homePage", "platformPage", "contactPage"]`
 - Trigger on: `create` and `update`
 - Draft triggers: disabled
 - Projection: `{_id, _type}`
