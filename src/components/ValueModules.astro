@@ -1,16 +1,16 @@
 ---
 import ValueCard from './ValueCard.astro';
 
-import type { HomePageContent } from '@/lib/sanity/home-page';
+import type { HomePageQueryResult } from '../../sanity.types';
 
 interface Props {
-  items: HomePageContent['valueCards'];
+  items: NonNullable<HomePageQueryResult>['valueCards'];
 }
 
 const { items } = Astro.props;
 ---
 
-<section class="mx-auto flex max-w-[1280px] justify-center gap-4 p-5">
+<div class="flex justify-center gap-4">
   {items.map((item, index) => (
     <ValueCard
       title={item.title}
@@ -20,4 +20,4 @@ const { items } = Astro.props;
       delay={index * 200}
     />
   ))}
-</section>
+</div>

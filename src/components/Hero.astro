@@ -15,7 +15,7 @@ interface Props {
 const { title, subtitle, description, imageSrc, imageAlt } = Astro.props;
 ---
 
-<section class="mx-auto max-w-[1280px] px-6 pt-16 text-center">
+<div>
   <div>
     <HeroTitle text={title} className="motion-preset-blur-up-lg motion-duration-700" />
     <HeroSubtitle text={subtitle} className="motion-preset-blur-up-lg motion-duration-700 motion-delay-200" />
@@ -31,4 +31,4 @@ const { title, subtitle, description, imageSrc, imageAlt } = Astro.props;
     alt={imageAlt}
     className="motion-opacity-in-0 motion-duration-1000 motion-delay-[600ms]"
   />
-</section>
+</div>

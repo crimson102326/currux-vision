@@ -83,7 +83,7 @@ const MODULES = [
   <Navbar />
 
   <!-- Hero -->
-  <section class="mx-auto max-w-[1280px] px-6 pt-16 text-center">
+  <Section className="px-6 pt-16 pb-0">
     <div>
       <HeroTitle
         text="Expand the Value of Your Existing Deployment"
@@ -101,17 +101,19 @@ const MODULES = [
       alt="Virtual Monitoring Center"
       className="motion-opacity-in-0 motion-duration-1000 motion-delay-[600ms]"
     />
-  </section>
+  </Section>
 
   <!-- A: 8 Feature Cards -->
   {FEATURE_CARDS.map((feature, i) => (
-    <FeatureCard
-      title={feature.title}
-      description={feature.description}
-      buttonText={feature.buttonText}
-      imageSrc={feature.imageSrc}
-      imagePosition={i % 2 === 0 ? 'right' : 'left'}
-    />
+    <Section className="pt-0 pb-0">
+      <FeatureCard
+        title={feature.title}
+        description={feature.description}
+        buttonText={feature.buttonText}
+        imageSrc={feature.imageSrc}
+        imagePosition={i % 2 === 0 ? 'right' : 'left'}
+      />
+    </Section>
   ))}
 
   <!-- B: Additional, Optional Modules Section -->
@@ -135,20 +137,24 @@ const MODULES = [
   </Section>
 
   <!-- D: 2 Feature Cards with images -->
-  <FeatureCard
-    title="Adaptive Signal Coordination"
-    description="Currux Vision enables real-time corridor-level signal coordination, dynamically adjusting timing plans based on actual traffic conditions. Reduce stops, minimize delays, and improve traffic flow across entire corridors."
-    buttonText="Learn More"
-    imageSrc="/images/features/corridor-control.png"
-    imagePosition="right"
-  />
-  <FeatureCard
-    title="Field-Focused Technical Training"
-    description="Our hands-on training programs equip traffic engineers and technicians with the skills to deploy, configure, and maintain Currux Vision systems. From installation to advanced troubleshooting, we ensure your team is fully prepared."
-    buttonText="Learn More"
-    imageSrc="/images/features/technical-training.png"
-    imagePosition="left"
-  />
+  <Section className="pt-0 pb-0">
+    <FeatureCard
+      title="Adaptive Signal Coordination"
+      description="Currux Vision enables real-time corridor-level signal coordination, dynamically adjusting timing plans based on actual traffic conditions. Reduce stops, minimize delays, and improve traffic flow across entire corridors."
+      buttonText="Learn More"
+      imageSrc="/images/features/corridor-control.png"
+      imagePosition="right"
+    />
+  </Section>
+  <Section className="pt-0 pb-0">
+    <FeatureCard
+      title="Field-Focused Technical Training"
+      description="Our hands-on training programs equip traffic engineers and technicians with the skills to deploy, configure, and maintain Currux Vision systems. From installation to advanced troubleshooting, we ensure your team is fully prepared."
+      buttonText="Learn More"
+      imageSrc="/images/features/technical-training.png"
+      imagePosition="left"
+    />
+  </Section>
 
   <!-- E: Training & Configuration Resources + VideoCarousel -->
   <Section>
