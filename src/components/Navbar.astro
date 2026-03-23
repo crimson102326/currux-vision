@@ -7,21 +7,24 @@ const navLinks = [
 ];
 ---
 
-<nav class="motion-opacity-in-0 motion-duration-700 motion-delay-500 mx-auto flex max-w-[1280px] items-center justify-between bg-white px-6 py-4">
-  <a href="/"><img src="/images/logo.png" alt="Currux Vision" class="h-[95px] w-[95px]" /></a>
+<nav class="motion-opacity-in-0 motion-duration-700 motion-delay-500w-full bg-background">
+  <div class="mx-auto max-w-[1280px] px-6 py-4 flex items-center justify-between  ">
+    <a href="/"><img src="/images/logo.png" alt="Currux Vision" class="h-[95px] w-[95px]" /></a>
 
-  <div class="flex items-center gap-8">
-    {navLinks.map((link) => (
-      <a
-        href={link.href}
-        class="text-[20px] font-normal tracking-[-0.01em] text-nav-text transition-opacity hover:opacity-70"
-      >
-        {link.label}
-      </a>
-    ))}
+    <div class="flex items-center gap-8">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-[20px] font-normal tracking-[-0.01em] text-nav-text transition-opacity hover:opacity-70"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  
+    <a href="/contact" class="rounded-xl bg-nav-btn px-6 py-3 text-[16px] font-medium text-white transition-opacity hover:opacity-90">
+      Contact Us
+    </a>
   </div>
-
-  <a href="/contact" class="rounded-xl bg-nav-btn px-6 py-3 text-[16px] font-medium text-white transition-opacity hover:opacity-90">
-    Contact Us
-  </a>
+  
 </nav>

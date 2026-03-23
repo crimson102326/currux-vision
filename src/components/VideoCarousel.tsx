@@ -1,19 +1,21 @@
-import * as React from "react";
-import AutoScroll from "embla-carousel-auto-scroll";
+import * as React from 'react';
+import AutoScroll from 'embla-carousel-auto-scroll';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
-} from "@/components/ui/carousel";
+} from '@/components/ui/carousel';
 import {
   Dialog,
   DialogContent,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from '@/components/ui/dialog';
 
-const VIDEOS = ["oN1UgbBmz1s", "cEP2HBTjX1I", "_eU-wOzuQRM"];
+type VideoCarouselProps = {
+  videoIds: string[];
+}
 
 function VideoCard({
   videoId,
@@ -51,7 +53,7 @@ function VideoCard({
   );
 }
 
-export default function VideoCarousel() {
+export default function VideoCarousel({videoIds}: VideoCarouselProps) {
   const [selectedVideo, setSelectedVideo] = React.useState<string | null>(null);
   const plugin = React.useRef(
     AutoScroll({ speed: 1, stopOnInteraction: false, stopOnFocusIn: false })
@@ -65,7 +67,7 @@ export default function VideoCarousel() {
         className="w-full"
       >
         <CarouselContent>
-          {VIDEOS.map((id) => (
+          {videoIds.map((id) => (
             <CarouselItem key={id} className="basis-1/2">
               <VideoCard
                 videoId={id}

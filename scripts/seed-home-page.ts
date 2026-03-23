@@ -142,6 +142,7 @@ async function seedHomePage() {
       ...homePageInitialValue.ctaSection,
       image: ctaImage,
     },
+    trainingSection: homePageInitialValue.trainingSection,
     fieldSection: homePageInitialValue.fieldSection,
     solutionCards: homePageInitialValue.solutionCards.map((card, index) => ({
       ...card,

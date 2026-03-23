@@ -15,6 +15,77 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type ContactPage = {
+  _id: string;
+  _type: "contactPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  backgroundImage: ImageWithAlt;
+  address: string;
+  phone: string;
+  email: string;
+  socialLinks: Array<{
+    platform: "facebook" | "twitter" | "youtube" | "linkedin";
+    url: string;
+    _key: string;
+  }>;
+};
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type ImageWithAlt = {
+  _type: "imageWithAlt";
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+};
+
+export type PlatformPage = {
+  _id: string;
+  _type: "platformPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: {
+    title: string;
+    description: string;
+    image: ImageWithAlt;
+  };
+  featureCards: Array<
+    {
+      _key: string;
+    } & FeatureCard
+  >;
+  modulesSection?: {
+    title: string;
+    subtitle: string;
+    image: ImageWithAlt;
+  };
+  moduleCards: Array<
+    {
+      _key: string;
+    } & SolutionCard
+  >;
+  additionalFeatureCards: Array<
+    {
+      _key: string;
+    } & FeatureCard
+  >;
+  trainingSection?: {
+    title: string;
+    subtitle: string;
+    videoIds: Array<string>;
+  };
+};
+
 export type HomePage = {
   _id: string;
   _type: "homePage";
@@ -38,6 +109,9 @@ export type HomePage = {
     buttonHref: string;
     image: ImageWithAlt;
   };
+  trainingSection?: {
+    videoIds: Array<string>;
+  };
   fieldSection?: {
     title: string;
     subtitle: string;
@@ -52,22 +126,6 @@ export type HomePage = {
       _key: string;
     } & FeatureCard
   >;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
-
-export type ImageWithAlt = {
-  _type: "imageWithAlt";
-  asset?: SanityImageAssetReference;
-  media?: unknown;
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  alt: string;
 };
 
 export type FeatureCard = {
@@ -212,9 +270,11 @@ export type Slug = {
 };
 
 export type AllSanitySchemaTypes =
-  | HomePage
+  | ContactPage
   | SanityImageAssetReference
   | ImageWithAlt
+  | PlatformPage
+  | HomePage
   | FeatureCard
   | SolutionCard
   | ValueCard
@@ -230,9 +290,26 @@ export type AllSanitySchemaTypes =
   | Geopoint
   | Slug;
 
+// Source: src/lib/sanity/contact-page.ts
+// Variable: contactPageQuery
+// Query: *[_type == "contactPage" && _id == "contactPage"][0]{  backgroundImage{    "imageSrc": asset->url,    "imageAlt": alt  },  address,  phone,  email,  "socialLinks": socialLinks[]{    platform,    url  }}
+export type ContactPageQueryResult = {
+  backgroundImage: {
+    imageSrc: string | null;
+    imageAlt: string;
+  };
+  address: string;
+  phone: string;
+  email: string;
+  socialLinks: Array<{
+    platform: "facebook" | "linkedin" | "twitter" | "youtube";
+    url: string;
+  }>;
+} | null;
+
 // Source: src/lib/sanity/home-page.ts
 // Variable: homePageQuery
-// Query: *[_type == "homePage" && _id == "homePage"][0]{  hero{    title,    subtitle,    description,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  "valueCards": valueCards[]{    title,    description,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  ctaSection{    headline,    buttonLabel,    buttonHref,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  fieldSection{    title,    subtitle  },  "solutionCards": solutionCards[]{    title,    description  },  "featureCards": featureCards[]{    title,    description,    buttonLabel,    buttonHref,    "imageSrc": image.asset->url,    "imageAlt": image.alt  }}
+// Query: *[_type == "homePage" && _id == "homePage"][0]{  hero{    title,    subtitle,    description,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  "valueCards": valueCards[]{    title,    description,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  ctaSection{    headline,    buttonLabel,    buttonHref,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  trainingSection{    videoIds  },  fieldSection{    title,    subtitle  },  "solutionCards": solutionCards[]{    title,    description  },  "featureCards": featureCards[]{    title,    description,    buttonLabel,    buttonHref,    "imageSrc": image.asset->url,    "imageAlt": image.alt  }}
 export type HomePageQueryResult = {
   hero: {
     title: string;
@@ -254,6 +331,9 @@ export type HomePageQueryResult = {
     imageSrc: string | null;
     imageAlt: string;
   } | null;
+  trainingSection: {
+    videoIds: Array<string>;
+  } | null;
   fieldSection: {
     title: string;
     subtitle: string;
@@ -272,10 +352,55 @@ export type HomePageQueryResult = {
   }>;
 } | null;
 
+// Source: src/lib/sanity/platform-page.ts
+// Variable: platformPageQuery
+// Query: *[_type == "platformPage" && _id == "platformPage"][0]{  hero{    title,    description,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  "featureCards": featureCards[]{    title,    description,    buttonLabel,    buttonHref,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  modulesSection{    title,    subtitle,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  "moduleCards": moduleCards[]{    title,    description  },  "additionalFeatureCards": additionalFeatureCards[]{    title,    description,    buttonLabel,    buttonHref,    "imageSrc": image.asset->url,    "imageAlt": image.alt  },  trainingSection{    title,    subtitle,    videoIds  }}
+export type PlatformPageQueryResult = {
+  hero: {
+    title: string;
+    description: string;
+    imageSrc: string | null;
+    imageAlt: string;
+  } | null;
+  featureCards: Array<{
+    title: string;
+    description: string;
+    buttonLabel: string;
+    buttonHref: string;
+    imageSrc: string | null;
+    imageAlt: string;
+  }>;
+  modulesSection: {
+    title: string;
+    subtitle: string;
+    imageSrc: string | null;
+    imageAlt: string;
+  } | null;
+  moduleCards: Array<{
+    title: string;
+    description: string;
+  }>;
+  additionalFeatureCards: Array<{
+    title: string;
+    description: string;
+    buttonLabel: string;
+    buttonHref: string;
+    imageSrc: string | null;
+    imageAlt: string;
+  }>;
+  trainingSection: {
+    title: string;
+    subtitle: string;
+    videoIds: Array<string>;
+  } | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '*[_type == "homePage" && _id == "homePage"][0]{\n  hero{\n    title,\n    subtitle,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "valueCards": valueCards[]{\n    title,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  ctaSection{\n    headline,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  fieldSection{\n    title,\n    subtitle\n  },\n  "solutionCards": solutionCards[]{\n    title,\n    description\n  },\n  "featureCards": featureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  }\n}': HomePageQueryResult;
+    '*[_type == "contactPage" && _id == "contactPage"][0]{\n  backgroundImage{\n    "imageSrc": asset->url,\n    "imageAlt": alt\n  },\n  address,\n  phone,\n  email,\n  "socialLinks": socialLinks[]{\n    platform,\n    url\n  }\n}': ContactPageQueryResult;
+    '*[_type == "homePage" && _id == "homePage"][0]{\n  hero{\n    title,\n    subtitle,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "valueCards": valueCards[]{\n    title,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  ctaSection{\n    headline,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  trainingSection{\n    videoIds\n  },\n  fieldSection{\n    title,\n    subtitle\n  },\n  "solutionCards": solutionCards[]{\n    title,\n    description\n  },\n  "featureCards": featureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  }\n}': HomePageQueryResult;
+    '*[_type == "platformPage" && _id == "platformPage"][0]{\n  hero{\n    title,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "featureCards": featureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  modulesSection{\n    title,\n    subtitle,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "moduleCards": moduleCards[]{\n    title,\n    description\n  },\n  "additionalFeatureCards": additionalFeatureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  trainingSection{\n    title,\n    subtitle,\n    videoIds\n  }\n}': PlatformPageQueryResult;
   }
 }

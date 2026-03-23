@@ -20,6 +20,7 @@ if (!Number.isInteger(webhookPort) || webhookPort <= 0) {
 const rebuildServiceName =
   process.env.SANITY_REBUILD_SERVICE_NAME?.trim() || 'currux-vision-rebuild.service'
 const stateFilePath = resolve(process.cwd(), '.runtime/sanity-webhook/processed-ids.json')
+const contentDocumentTypes = new Set(['homePage', 'platformPage', 'contactPage'])
 const maxSeenEntries = 512
 const maxSeenAgeMs = 7 * 24 * 60 * 60 * 1000
 
@@ -158,7 +159,7 @@ const server = Bun.serve({
       return jsonResponse(202, {status: 'ignored-draft'})
     }
 
-    if (documentType && documentType !== 'homePage') {
+    if (documentType && !contentDocumentTypes.has(documentType)) {
       return jsonResponse(202, {status: 'ignored-type'})
     }
 

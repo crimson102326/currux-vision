@@ -1,10 +1,10 @@
 ---
 import ValueCard from './ValueCard.astro';
 
-import type { HomePageQueryResult } from '../../sanity.types';
+import type {HomePageContent} from '@/lib/sanity/home-page';
 
 interface Props {
-  items: NonNullable<HomePageQueryResult>['valueCards'];
+  items: HomePageContent['valueCards'];
 }
 
 const { items } = Astro.props;

@@ -11,72 +11,9 @@ import SectionSubtitle from '../components/section/section-subtitle.astro';
 import ModuleGrid from '../components/page/module-grid.astro';
 import SolutionCard from '../components/SolutionCard.astro';
 import VideoCarousel from '../components/VideoCarousel.tsx';
+import {getPlatformPageContent} from '@/lib/sanity/platform-page';
 
-const FEATURE_CARDS = [
-  {
-    title: "The Cloud Platform",
-    description: "A centralized, cloud-based management hub providing real-time system monitoring, remote configuration, and data analytics across all deployed intersections.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/cloud-platform.png",
-  },
-  {
-    title: "Virtual Traffic Monitoring Center (VTMC)",
-    description: "A web-based command center enabling agencies to monitor live intersection feeds, manage alerts, and oversee traffic operations from any location.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/virtual-traffic.png",
-  },
-  {
-    title: "VTMC Data Module",
-    description: "An integrated analytics layer within the VTMC that aggregates, visualizes, and exports intersection performance data for informed decision-making.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/vtmc-data.png",
-  },
-  {
-    title: "Advanced Detection Zones",
-    description: "Configurable AI-powered detection areas that go beyond standard stop-bar detection, enabling precise vehicle, pedestrian, and cyclist tracking across complex intersection geometries.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/detection-zones.png",
-  },
-  {
-    title: "NTCIP-Based Optimized Signal Timing Recommendations",
-    description: "Leverages real-time traffic data and NTCIP standards to generate dynamic signal timing plans, reducing delays and improving intersection throughput.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/signal-timings.png",
-  },
-  {
-    title: "Automatically Generated Reports",
-    description: "Scheduled and on-demand reporting that delivers key performance metrics, event summaries, and trend analysis directly to stakeholders without manual effort.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/auto-reports.png",
-  },
-  {
-    title: "Red Extension",
-    description: "An intelligent safety feature that extends the red phase when vehicles are detected approaching at unsafe speeds, reducing the risk of red-light violations and collisions.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/red-extension.png",
-  },
-  {
-    title: "Text or Email Event Detection Notifications",
-    description: "Instant alerts delivered via text or email when critical traffic events are detected, keeping operators informed and enabling rapid response.",
-    buttonText: "Learn More",
-    imageSrc: "/images/page/event-notifications.png",
-  },
-];
-
-const MODULES = [
-  { title: "Advanced Traffic Analytics Report", description: "Comprehensive traffic flow analysis with detailed metrics and trend reporting." },
-  { title: "Safety Analytics & Near-Miss", description: "Automated detection and analysis of near-miss events and safety-critical incidents." },
-  { title: "Adaptive / Signal Timing Optimization", description: "Real-time signal timing adjustments based on current traffic demand patterns." },
-  { title: "Adaptive Pedestrian", description: "Dynamic pedestrian phase management responding to real-time pedestrian activity." },
-  { title: "Sophia AI", description: "Advanced AI engine delivering predictive insights and autonomous traffic optimization." },
-  { title: "Sophia AI Smart Reports", description: "AI-generated analytical reports with actionable recommendations and trend forecasts." },
-  { title: "Enhanced Real-Time Notifications", description: "Priority-based alerting system with customizable thresholds and escalation workflows." },
-  { title: "Video Recording & Remote Cabinet Monitoring", description: "Continuous video capture with remote access to cabinet diagnostics and status." },
-  { title: "Garage Occupancy Monitoring", description: "Real-time parking occupancy tracking for garages and structured parking facilities." },
-  { title: "IO Relay Activation", description: "Programmable relay triggers for external device control based on detection events." },
-  { title: "RSU / Connected Vehicles", description: "Roadside unit integration enabling V2X communication with connected vehicles." },
-  { title: "Train Detection & Actuation", description: "Automated train detection with signal preemption and crossing actuation support." },
-];
+const content = await getPlatformPageContent();
 ---
 
 <Layout title="CRXVSN — Platform">
@@ -86,31 +23,33 @@ const MODULES = [
   <Section className="px-6 pt-16 pb-0">
     <div>
       <HeroTitle
-        text="Expand the Value of Your Existing Deployment"
+        text={content.hero.title}
         className="motion-preset-blur-up-lg motion-duration-700"
       />
     </div>
 
     <HeroDescription
-      text="Explore advanced capabilities that extend the power of Currux Vision — from real-time monitoring dashboards to predictive analytics and seamless third-party integrations."
+      text={content.hero.description}
       className="motion-preset-blur-up-sm motion-duration-700 motion-delay-[400ms]"
     />
 
     <HeroImage
-      src="/images/page/virtual-monitoring-center.png"
-      alt="Virtual Monitoring Center"
+      src={content.hero.imageSrc}
+      alt={content.hero.imageAlt}
       className="motion-opacity-in-0 motion-duration-1000 motion-delay-[600ms]"
     />
   </Section>
 
   <!-- A: 8 Feature Cards -->
-  {FEATURE_CARDS.map((feature, i) => (
+  {content.featureCards.map((feature, i) => (
     <Section className="pt-0 pb-0">
       <FeatureCard
         title={feature.title}
         description={feature.description}
-        buttonText={feature.buttonText}
+        buttonText={feature.buttonLabel}
+        buttonHref={feature.buttonHref}
         imageSrc={feature.imageSrc}
+        alt={feature.imageAlt}
         imagePosition={i % 2 === 0 ? 'right' : 'left'}
       />
     </Section>
@@ -118,11 +57,11 @@ const MODULES = [
 
   <!-- B: Additional, Optional Modules Section -->
   <Section>
-    <SectionTitle text="Additional, Optional Modules" />
-    <SectionSubtitle text="Advanced Capabilities for Deeper Insight — Extend Your Deployment with Specialized Tools for Analytics, AI, and Connected Infrastructure." />
+    <SectionTitle text={content.modulesSection.title} />
+    <SectionSubtitle text={content.modulesSection.subtitle} />
     <img
-      src="/images/page/additional-modules.png"
-      alt="Additional Modules"
+      src={content.modulesSection.imageSrc}
+      alt={content.modulesSection.imageAlt}
       class="mt-12 w-full rounded-2xl object-cover"
     />
   </Section>
@@ -130,38 +69,33 @@ const MODULES = [
   <!-- C: 4×3 Module Grid -->
   <Section>
     <ModuleGrid>
-      {MODULES.map((mod) => (
+      {content.moduleCards.map((mod) => (
         <SolutionCard title={mod.title} description={mod.description} />
       ))}
     </ModuleGrid>
   </Section>
 
   <!-- D: 2 Feature Cards with images -->
-  <Section className="pt-0 pb-0">
-    <FeatureCard
-      title="Adaptive Signal Coordination"
-      description="Currux Vision enables real-time corridor-level signal coordination, dynamically adjusting timing plans based on actual traffic conditions. Reduce stops, minimize delays, and improve traffic flow across entire corridors."
-      buttonText="Learn More"
-      imageSrc="/images/features/corridor-control.png"
-      imagePosition="right"
-    />
-  </Section>
-  <Section className="pt-0 pb-0">
-    <FeatureCard
-      title="Field-Focused Technical Training"
-      description="Our hands-on training programs equip traffic engineers and technicians with the skills to deploy, configure, and maintain Currux Vision systems. From installation to advanced troubleshooting, we ensure your team is fully prepared."
-      buttonText="Learn More"
-      imageSrc="/images/features/technical-training.png"
-      imagePosition="left"
-    />
-  </Section>
+  {content.additionalFeatureCards.map((feature, index) => (
+    <Section className="pt-0 pb-0">
+      <FeatureCard
+        title={feature.title}
+        description={feature.description}
+        buttonText={feature.buttonLabel}
+        buttonHref={feature.buttonHref}
+        imageSrc={feature.imageSrc}
+        alt={feature.imageAlt}
+        imagePosition={index % 2 === 0 ? 'right' : 'left'}
+      />
+    </Section>
+  ))}
 
   <!-- E: Training & Configuration Resources + VideoCarousel -->
   <Section>
-    <SectionTitle text="Training & Configuration Resources" />
-    <SectionSubtitle text="Field-Focused Training for Agencies. Access materials designed to help engineers and technicians deploy and configure the system effectively." />
+    <SectionTitle text={content.trainingSection.title} />
+    <SectionSubtitle text={content.trainingSection.subtitle} />
   </Section>
   <Section>
-    <VideoCarousel client:visible />
+    <VideoCarousel videoIds={content.trainingSection.videoIds} client:visible />
   </Section>
 </Layout>

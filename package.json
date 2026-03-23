@@ -15,6 +15,8 @@
     "sanity:typegen": "sanity typegen generate",
     "sanity:codegen": "bun run sanity:extract && bun run sanity:typegen",
     "sanity:seed-home-page": "bun run scripts/seed-home-page.ts",
+    "sanity:seed-platform-page": "bun run scripts/seed-platform-page.ts",
+    "sanity:seed-contact-page": "bun run scripts/seed-contact-page.ts",
     "sanity:webhook-listener": "bun run scripts/sanity-webhook-listener.ts",
     "deploy:rebuild-content": "bash scripts/rebuild-content.sh",
     "deploy:install-systemd-user": "bash scripts/install-systemd-user-services.sh"

@@ -144,6 +144,9 @@ export const homePageInitialValue = {
     buttonLabel: 'Learn More',
     buttonHref: '#',
   },
+  trainingSection: {
+    videoIds: ['oN1UgbBmz1s', 'cEP2HBTjX1I', '_eU-wOzuQRM'],
+  },
   fieldSection: {
     title: 'Proven in the Field',
     subtitle:
@@ -218,6 +221,7 @@ const homePageType = defineType({
     {name: 'hero', title: 'Hero'},
     {name: 'values', title: 'Value Cards'},
     {name: 'cta', title: 'CTA'},
+    {name: 'training', title: 'Training'},
     {name: 'field', title: 'Field Section'},
     {name: 'solutions', title: 'Solution Cards'},
     {name: 'features', title: 'Feature Cards'},
@@ -288,6 +292,21 @@ const homePageType = defineType({
           name: 'image',
           type: 'imageWithAlt',
           validation: (Rule) => Rule.required(),
+        }),
+      ],
+    }),
+    defineField({
+      name: 'trainingSection',
+      title: 'Training Section',
+      type: 'object',
+      group: 'training',
+      fields: [
+        defineField({
+          name: 'videoIds',
+          title: 'YouTube Video IDs',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (Rule) => Rule.required().min(1),
         }),
       ],
     }),

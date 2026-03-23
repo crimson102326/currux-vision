@@ -1,5 +1,5 @@
 ---
-import type {HomePageQueryResult} from '../../sanity.types';
+import type {HomePageContent} from '@/lib/sanity/home-page';
 
 import CTACard from './CTACard.astro';
 import Hero from './Hero.astro';
@@ -12,7 +12,7 @@ import SectionSubtitle from './section/section-subtitle.astro';
 import SectionTitle from './section/section-title.astro';
 
 interface Props {
-  content: NonNullable<HomePageQueryResult>;
+  content: HomePageContent;
 }
 
 const { content } = Astro.props;
@@ -43,7 +43,7 @@ const { content } = Astro.props;
 </Section>
 
 <Section>
-  <VideoCarousel client:visible />
+  <VideoCarousel videoIds={content.trainingSection.videoIds} client:visible />
 </Section>
 
 <Section>
