@@ -9,17 +9,19 @@ import {getContactPageContent} from '@/lib/sanity/contact-page';
 import {
   applySanityPreviewHeaders,
   getPreviewDisableHref,
-  isSanityPreviewEnabled,
+  getSanityPreviewState,
 } from '@/lib/sanity/preview';
 
-const preview = isSanityPreviewEnabled(Astro.cookies);
+const previewState = getSanityPreviewState(Astro.url, Astro.cookies);
+const preview = previewState.enabled;
 
 if (preview) {
   applySanityPreviewHeaders(Astro.response.headers);
 }
 
 const content = await getContactPageContent({preview});
-const previewExitHref = getPreviewDisableHref(Astro.url.pathname);
+const previewExitHref =
+  previewState.source === 'cookie' ? getPreviewDisableHref(Astro.url.pathname) : undefined;
 ---
 
 <Layout title="Contact Us — Currux Vision" noindex={preview}>

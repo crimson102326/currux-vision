@@ -1,8 +1,10 @@
 import type {APIContext} from 'astro'
 
 export const SANITY_PREVIEW_COOKIE = '__sanity_preview'
+export const SANITY_PREVIEW_PERSPECTIVE_PARAM = 'sanity-preview-perspective'
 
 type AstroCookies = APIContext['cookies']
+type PreviewSource = 'none' | 'cookie' | 'presentation'
 
 const previewCookieOptions = {
   httpOnly: true,
@@ -25,6 +27,29 @@ export function disableSanityPreview(cookies: AstroCookies) {
 
 export function isSanityPreviewEnabled(cookies: AstroCookies) {
   return cookies.get(SANITY_PREVIEW_COOKIE)?.value === '1'
+}
+
+export function getSanityPreviewState(url: URL, cookies: AstroCookies) {
+  const perspective = url.searchParams.get(SANITY_PREVIEW_PERSPECTIVE_PARAM)
+
+  if (perspective === 'drafts' || perspective === 'previewDrafts') {
+    return {
+      enabled: true,
+      source: 'presentation' as PreviewSource,
+    }
+  }
+
+  if (perspective === 'published') {
+    return {
+      enabled: false,
+      source: 'presentation' as PreviewSource,
+    }
+  }
+
+  return {
+    enabled: isSanityPreviewEnabled(cookies),
+    source: isSanityPreviewEnabled(cookies) ? ('cookie' as PreviewSource) : ('none' as PreviewSource),
+  }
 }
 
 export function applySanityPreviewHeaders(headers: Headers) {

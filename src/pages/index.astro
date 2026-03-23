@@ -9,17 +9,19 @@ import { getHomePageContent } from '@/lib/sanity/home-page';
 import {
   applySanityPreviewHeaders,
   getPreviewDisableHref,
-  isSanityPreviewEnabled,
+  getSanityPreviewState,
 } from '@/lib/sanity/preview';
 
-const preview = isSanityPreviewEnabled(Astro.cookies);
+const previewState = getSanityPreviewState(Astro.url, Astro.cookies);
+const preview = previewState.enabled;
 
 if (preview) {
   applySanityPreviewHeaders(Astro.response.headers);
 }
 
 const content = await getHomePageContent({ preview });
-const previewExitHref = getPreviewDisableHref(Astro.url.pathname);
+const previewExitHref =
+  previewState.source === 'cookie' ? getPreviewDisableHref(Astro.url.pathname) : undefined;
 ---
 
 <Layout title="Currux Vision" noindex={preview}>
