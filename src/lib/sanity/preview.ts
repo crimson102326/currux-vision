@@ -6,7 +6,6 @@ const cookieOptions = {
   httpOnly: true,
   path: '/',
   sameSite: 'lax' as const,
-  secure: import.meta.env.PROD,
 }
 
 export function isPreviewEnabled(cookies: APIContext['cookies']): boolean {
