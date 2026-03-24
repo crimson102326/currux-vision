@@ -19,5 +19,8 @@ export function createReadClient(preview: boolean) {
     useCdn: !preview,
     perspective: preview ? 'drafts' : 'published',
     token: preview ? SANITY_PREVIEW_TOKEN : undefined,
+    stega: preview
+      ? {enabled: true, studioUrl: '/studio'}
+      : {enabled: false},
   })
 }

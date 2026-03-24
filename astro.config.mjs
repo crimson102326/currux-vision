@@ -20,8 +20,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
-    ssr: {
-      noExternal: ['lodash'],
+    optimizeDeps: {
+      include: ['@sanity/visual-editing/*'],
     },
   },
   integrations: [
