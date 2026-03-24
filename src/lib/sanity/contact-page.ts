@@ -1,6 +1,6 @@
 import {defineQuery} from 'groq'
 
-import {createReadClient} from '@/lib/sanity/client'
+import {createReadClient, cleanStega} from '@/lib/sanity/client'
 
 export type SocialPlatform = 'facebook' | 'twitter' | 'youtube' | 'linkedin'
 
@@ -42,5 +42,19 @@ export async function getContactPageContent(options?: {preview?: boolean}) {
     throw new Error('Missing published Sanity "contactPage" document.')
   }
 
-  return content as ContactPageContent
+  return normalizeContactPageContent(content as ContactPageContent)
+}
+
+function normalizeContactPageContent(content: ContactPageContent): ContactPageContent {
+  return {
+    ...content,
+    backgroundImage: {
+      ...content.backgroundImage,
+      imageSrc: cleanStega(content.backgroundImage.imageSrc),
+    },
+    socialLinks: content.socialLinks.map((link) => ({
+      ...link,
+      url: cleanStega(link.url),
+    })),
+  }
 }

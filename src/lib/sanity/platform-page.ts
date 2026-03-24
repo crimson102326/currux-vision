@@ -1,6 +1,6 @@
 import {defineQuery} from 'groq'
 
-import {createReadClient} from '@/lib/sanity/client'
+import {createReadClient, cleanStega} from '@/lib/sanity/client'
 
 type FeatureCardContent = {
   title: string
@@ -89,5 +89,33 @@ export async function getPlatformPageContent(options?: {preview?: boolean}) {
     throw new Error('Missing published Sanity "platformPage" document.')
   }
 
-  return content as PlatformPageContent
+  return normalizePlatformPageContent(content as PlatformPageContent)
+}
+
+function normalizePlatformPageContent(content: PlatformPageContent): PlatformPageContent {
+  return {
+    ...content,
+    hero: {
+      ...content.hero,
+      imageSrc: cleanStega(content.hero.imageSrc),
+    },
+    featureCards: content.featureCards.map((card) => ({
+      ...card,
+      buttonHref: cleanStega(card.buttonHref),
+      imageSrc: cleanStega(card.imageSrc),
+    })),
+    modulesSection: {
+      ...content.modulesSection,
+      imageSrc: cleanStega(content.modulesSection.imageSrc),
+    },
+    additionalFeatureCards: content.additionalFeatureCards.map((card) => ({
+      ...card,
+      buttonHref: cleanStega(card.buttonHref),
+      imageSrc: cleanStega(card.imageSrc),
+    })),
+    trainingSection: {
+      ...content.trainingSection,
+      videoIds: cleanStega(content.trainingSection.videoIds),
+    },
+  }
 }

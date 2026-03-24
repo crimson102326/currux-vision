@@ -1,5 +1,5 @@
 import {defineQuery} from 'groq'
-import {createReadClient} from '@/lib/sanity/client'
+import {createReadClient, cleanStega} from '@/lib/sanity/client'
 import {homePageInitialValue} from '@/lib/sanity/studio/schema-types/home-page'
 
 type ValueCardContent = {
@@ -99,9 +99,27 @@ function normalizeHomePageContent(content: HomePageContent): HomePageContent {
 
   return {
     ...content,
-    trainingSection: {
-      videoIds: normalizedVideoIds.length > 0 ? normalizedVideoIds : fallbackVideoIds,
+    hero: {
+      ...content.hero,
+      imageSrc: cleanStega(content.hero.imageSrc),
     },
+    valueCards: content.valueCards.map((card) => ({
+      ...card,
+      imageSrc: cleanStega(card.imageSrc),
+    })),
+    ctaSection: {
+      ...content.ctaSection,
+      buttonHref: cleanStega(content.ctaSection.buttonHref),
+      imageSrc: cleanStega(content.ctaSection.imageSrc),
+    },
+    trainingSection: {
+      videoIds: cleanStega(normalizedVideoIds.length > 0 ? normalizedVideoIds : fallbackVideoIds),
+    },
+    featureCards: content.featureCards.map((card) => ({
+      ...card,
+      buttonHref: cleanStega(card.buttonHref),
+      imageSrc: cleanStega(card.imageSrc),
+    })),
   }
 }
 
