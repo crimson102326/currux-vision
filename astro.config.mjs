@@ -5,9 +5,9 @@ import react from '@astrojs/react';
 import node from '@astrojs/node';
 import sanity from '@sanity/astro';
 
-import { getSanityEnvFromProcessEnv, studioBasePath } from './sanity.shared.js';
+import { loadSanityEnv, studioBasePath } from './sanity.shared.js';
 
-const sanityEnv = getSanityEnvFromProcessEnv();
+const sanityEnv = loadSanityEnv();
 
 // https://astro.build/config
 export default defineConfig({

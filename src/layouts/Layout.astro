@@ -3,13 +3,14 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/source-serif-4';
 import '../styles/globals.css';
+import { VisualEditing } from '@sanity/astro/visual-editing';
 
 interface Props {
   title: string;
-  noindex?: boolean;
+  preview?: boolean;
 }
 
-const { title, noindex = false } = Astro.props;
+const { title, preview = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,11 +19,12 @@ const { title, noindex = false } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {preview && <meta name="robots" content="noindex,nofollow" />}
     <title>{title}</title>
   </head>
   <body class="font-inter">
     <slot />
+    <VisualEditing enabled={preview} />
     <script>
       import { Observer } from 'tailwindcss-intersect';
       Observer.start();

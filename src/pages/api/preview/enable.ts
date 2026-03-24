@@ -2,7 +2,7 @@ import type {APIRoute} from 'astro'
 import {validatePreviewUrl} from '@sanity/preview-url-secret'
 
 import {createReadClient} from '@/lib/sanity/client'
-import {enableSanityPreview, normalizePreviewRedirect} from '@/lib/sanity/preview'
+import {enablePreview} from '@/lib/sanity/preview'
 
 export const prerender = false
 
@@ -13,12 +13,11 @@ export const GET: APIRoute = async ({cookies, request}) => {
     return new Response('Invalid secret', {status: 401})
   }
 
-  enableSanityPreview(cookies)
+  enablePreview(cookies)
 
+  const safePath = redirectTo.startsWith('/') && !redirectTo.startsWith('//') ? redirectTo : '/'
   return new Response(null, {
     status: 307,
-    headers: {
-      Location: normalizePreviewRedirect(redirectTo),
-    },
+    headers: {Location: safePath},
   })
 }

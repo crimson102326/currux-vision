@@ -5,27 +5,15 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import PlatformPageContent from '../components/PlatformPageContent.astro';
 import PreviewBanner from '@/components/PreviewBanner.astro';
-import {getPlatformPageContent} from '@/lib/sanity/platform-page';
-import {
-  applySanityPreviewHeaders,
-  getPreviewDisableHref,
-  getSanityPreviewState,
-} from '@/lib/sanity/preview';
+import { getPlatformPageContent } from '@/lib/sanity/platform-page';
+import { isPreviewEnabled } from '@/lib/sanity/preview';
 
-const previewState = getSanityPreviewState(Astro.url, Astro.cookies);
-const preview = previewState.enabled;
-
-if (preview) {
-  applySanityPreviewHeaders(Astro.response.headers);
-}
-
-const content = await getPlatformPageContent({preview});
-const previewExitHref =
-  previewState.source === 'cookie' ? getPreviewDisableHref(Astro.url.pathname) : undefined;
+const preview = isPreviewEnabled(Astro.cookies);
+const content = await getPlatformPageContent({ preview });
 ---
 
-<Layout title="CRXVSN — Platform" noindex={preview}>
+<Layout title="CRXVSN — Platform" preview={preview}>
   <Navbar />
-  {preview && <PreviewBanner exitHref={previewExitHref} />}
+  {preview && <PreviewBanner />}
   <PlatformPageContent content={content} />
 </Layout>

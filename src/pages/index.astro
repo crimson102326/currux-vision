@@ -6,26 +6,14 @@ import PreviewBanner from '@/components/PreviewBanner.astro';
 import Navbar from '@/components/Navbar.astro';
 import Layout from '@/layouts/Layout.astro';
 import { getHomePageContent } from '@/lib/sanity/home-page';
-import {
-  applySanityPreviewHeaders,
-  getPreviewDisableHref,
-  getSanityPreviewState,
-} from '@/lib/sanity/preview';
+import { isPreviewEnabled } from '@/lib/sanity/preview';
 
-const previewState = getSanityPreviewState(Astro.url, Astro.cookies);
-const preview = previewState.enabled;
-
-if (preview) {
-  applySanityPreviewHeaders(Astro.response.headers);
-}
-
+const preview = isPreviewEnabled(Astro.cookies);
 const content = await getHomePageContent({ preview });
-const previewExitHref =
-  previewState.source === 'cookie' ? getPreviewDisableHref(Astro.url.pathname) : undefined;
 ---
 
-<Layout title="Currux Vision" noindex={preview}>
+<Layout title="Currux Vision" preview={preview}>
   <Navbar />
-  {preview && <PreviewBanner exitHref={previewExitHref} />}
+  {preview && <PreviewBanner />}
   <HomePageContent content={content} />
 </Layout>

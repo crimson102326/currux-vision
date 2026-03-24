@@ -5,28 +5,16 @@ import Layout from '@/layouts/Layout.astro';
 import ContactPageContent from '@/components/ContactPageContent.astro';
 import Navbar from '@/components/Navbar.astro';
 import PreviewBanner from '@/components/PreviewBanner.astro';
-import {getContactPageContent} from '@/lib/sanity/contact-page';
-import {
-  applySanityPreviewHeaders,
-  getPreviewDisableHref,
-  getSanityPreviewState,
-} from '@/lib/sanity/preview';
+import { getContactPageContent } from '@/lib/sanity/contact-page';
+import { isPreviewEnabled } from '@/lib/sanity/preview';
 
-const previewState = getSanityPreviewState(Astro.url, Astro.cookies);
-const preview = previewState.enabled;
-
-if (preview) {
-  applySanityPreviewHeaders(Astro.response.headers);
-}
-
-const content = await getContactPageContent({preview});
-const previewExitHref =
-  previewState.source === 'cookie' ? getPreviewDisableHref(Astro.url.pathname) : undefined;
+const preview = isPreviewEnabled(Astro.cookies);
+const content = await getContactPageContent({ preview });
 ---
 
-<Layout title="Contact Us — Currux Vision" noindex={preview}>
+<Layout title="Contact Us — Currux Vision" preview={preview}>
   <ContactPageContent content={content}>
     <Navbar slot="header" />
-    {preview && <PreviewBanner slot="preview" exitHref={previewExitHref} />}
+    {preview && <PreviewBanner slot="preview" />}
   </ContactPageContent>
 </Layout>

@@ -1,8 +1,8 @@
 import {defineCliConfig} from 'sanity/cli'
 
-import {getSanityEnvFromProcessEnv} from './sanity.shared.js'
+import {loadSanityEnv} from './sanity.shared.js'
 
-const {dataset, projectId} = getSanityEnvFromProcessEnv()
+const {dataset, projectId} = loadSanityEnv()
 
 export default defineCliConfig({
   api: {

@@ -1,54 +1,31 @@
 export const studioBasePath = '/studio'
 export const defaultSanityApiVersion = '2026-03-20'
 
-function readNonEmptyString(value) {
-  return typeof value === 'string' ? value.trim() : ''
-}
-
 export function parsePublicSanityEnv(source, sourceName = 'environment') {
-  const config = {
-    projectId: readNonEmptyString(source.PUBLIC_SANITY_PROJECT_ID),
-    dataset: readNonEmptyString(source.PUBLIC_SANITY_DATASET),
-    apiVersion:
-      readNonEmptyString(source.PUBLIC_SANITY_API_VERSION) || defaultSanityApiVersion,
-  }
+  const projectId = (source.PUBLIC_SANITY_PROJECT_ID || '').trim()
+  const dataset = (source.PUBLIC_SANITY_DATASET || '').trim()
+  const apiVersion = (source.PUBLIC_SANITY_API_VERSION || '').trim() || defaultSanityApiVersion
 
-  const missingKeys = [
-    ['PUBLIC_SANITY_PROJECT_ID', config.projectId],
-    ['PUBLIC_SANITY_DATASET', config.dataset],
-    ['PUBLIC_SANITY_API_VERSION', config.apiVersion],
-  ]
-    .filter(([, value]) => !value)
-    .map(([key]) => key)
-
-  if (missingKeys.length > 0) {
+  if (!projectId || !dataset) {
     throw new Error(
-      `Missing required public Sanity environment variables in ${sourceName}: ${missingKeys.join(', ')}.`,
+      `Missing PUBLIC_SANITY_PROJECT_ID or PUBLIC_SANITY_DATASET in ${sourceName}.`,
     )
   }
 
-  return config
+  return {projectId, dataset, apiVersion}
 }
 
 export function parseSanityEnv(source, sourceName = 'environment') {
   return {
     ...parsePublicSanityEnv(source, sourceName),
-    previewToken: readNonEmptyString(source.SANITY_PREVIEW_TOKEN),
+    previewToken: (source.SANITY_PREVIEW_TOKEN || '').trim(),
   }
 }
 
-export function getSanityEnvFromProcessEnv() {
+/** Load .env into process.env and return parsed Sanity config. Used by scripts and CLI. */
+export function loadSanityEnv() {
   if (typeof process !== 'undefined') {
     process.loadEnvFile?.('.env')
   }
-
   return parseSanityEnv(process.env, 'process.env')
-}
-
-export function getSanityPublicEnvFromProcessEnv() {
-  if (typeof process !== 'undefined') {
-    process.loadEnvFile?.('.env')
-  }
-
-  return parsePublicSanityEnv(process.env, 'process.env')
 }

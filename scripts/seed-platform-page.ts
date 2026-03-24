@@ -3,11 +3,11 @@ import {basename, resolve} from 'node:path'
 
 import {createClient} from '@sanity/client'
 
-import {getSanityPublicEnvFromProcessEnv} from '../sanity.shared.js'
+import {loadSanityEnv} from '../sanity.shared.js'
 import {platformPageInitialValue} from '../src/lib/sanity/studio/schema-types/platform-page'
 
 const dryRun = process.argv.includes('--dry-run')
-const {apiVersion, dataset, projectId} = getSanityPublicEnvFromProcessEnv()
+const {apiVersion, dataset, projectId} = loadSanityEnv()
 const writeToken = process.env.SANITY_WRITE_TOKEN?.trim()
 
 if (!dryRun && !writeToken) {
