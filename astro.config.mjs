@@ -20,6 +20,9 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    ssr: {
+      noExternal: ['lodash'],
+    },
   },
   integrations: [
     sanity({
