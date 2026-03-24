@@ -24,7 +24,7 @@ const { title, preview = false } = Astro.props;
   </head>
   <body class="font-inter">
     <slot />
-    <VisualEditing enabled={preview} />
+    <VisualEditing />
     <script>
       import { Observer } from 'tailwindcss-intersect';
       Observer.start();
