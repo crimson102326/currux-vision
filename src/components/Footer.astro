@@ -1,0 +1,90 @@
+---
+import type {SocialLink} from '@/lib/sanity/social-links';
+import {socialIconPaths} from '@/lib/sanity/social-links';
+
+interface Props {
+  socialLinks: SocialLink[];
+}
+
+const { socialLinks } = Astro.props;
+
+const productLinks = [
+  { label: 'Smart City', href: '/page' },
+];
+
+const otherLinks = [
+  { label: 'Blog', href: '#' },
+  { label: 'Technical Resources', href: '#' },
+  { label: 'Terms of Use', href: '/terms' },
+];
+---
+
+<footer class="bg-footer-bg px-6 py-16">
+  <div class="mx-auto max-w-[1280px] grid grid-cols-[auto_1fr_1fr_1fr] gap-16">
+    <!-- Column 1: Logo + Social + Copyright -->
+    <div class="flex flex-col gap-6">
+      <img src="/images/logo.png" alt="Currux Vision" class="h-[60px] w-[60px]" />
+
+      <div class="flex items-center gap-3">
+        {socialLinks.map((link) => (
+          <a href={link.url} class="text-footer-text transition-colors hover:text-footer-heading" aria-label={link.platform}>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d={socialIconPaths[link.platform]} />
+            </svg>
+          </a>
+        ))}
+      </div>
+
+      <p class="font-inter text-[13px] leading-[150%] text-footer-text">
+        &copy; Currux Vision.<br />All rights reserved
+      </p>
+    </div>
+
+    <!-- Column 2: Product -->
+    <div>
+      <h4 class="font-montserrat text-[14px] font-semibold uppercase tracking-[0.15em] text-footer-heading">
+        Product
+      </h4>
+      <ul class="mt-5 space-y-3">
+        {productLinks.map((link) => (
+          <li>
+            <a href={link.href} class="font-inter text-[15px] text-footer-text transition-colors hover:text-footer-heading">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Column 3: Other -->
+    <div>
+      <h4 class="font-montserrat text-[14px] font-semibold uppercase tracking-[0.15em] text-footer-heading">
+        Other
+      </h4>
+      <ul class="mt-5 space-y-3">
+        {otherLinks.map((link) => (
+          <li>
+            <a href={link.href} class="font-inter text-[15px] text-footer-text transition-colors hover:text-footer-heading">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Column 4: Contact Us -->
+    <div>
+      <h4 class="font-montserrat text-[14px] font-semibold uppercase tracking-[0.15em] text-footer-heading">
+        Contact Us
+      </h4>
+      <div class="mt-5 space-y-3">
+        <a href="tel:+17139556185" class="block font-inter text-[15px] font-semibold text-footer-heading transition-opacity hover:opacity-80">
+          +1-713-955-6185
+        </a>
+        <a href="mailto:admin@curruxvision.com" class="block font-inter text-[15px] font-semibold text-footer-heading transition-opacity hover:opacity-80">
+          admin@curruxvision.com
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -2,7 +2,8 @@ import {defineQuery} from 'groq'
 
 import {createReadClient, cleanStega} from '@/lib/sanity/client'
 
-export type SocialPlatform = 'facebook' | 'twitter' | 'youtube' | 'linkedin'
+import type {SocialLink} from '@/lib/sanity/social-links'
+export type {SocialPlatform} from '@/lib/sanity/social-links'
 
 export type ContactPageContent = {
   backgroundImage: {
@@ -12,10 +13,7 @@ export type ContactPageContent = {
   address: string
   phone: string
   email: string
-  socialLinks: Array<{
-    platform: SocialPlatform
-    url: string
-  }>
+  socialLinks: SocialLink[]
 }
 
 const contactPageQuery = defineQuery(`*[_type == "contactPage" && _id == "contactPage"][0]{

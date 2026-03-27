@@ -5,6 +5,8 @@ import '@fontsource-variable/source-serif-4';
 import '../styles/globals.css';
 import { VisualEditing } from '@sanity/astro/visual-editing';
 import ContactFormSection from '@/components/ContactFormSection.astro';
+import Footer from '@/components/Footer.astro';
+import { getSocialLinks } from '@/lib/sanity/social-links';
 
 interface Props {
   title: string;
@@ -12,6 +14,7 @@ interface Props {
 }
 
 const { title, preview = false } = Astro.props;
+const socialLinks = await getSocialLinks({ preview });
 ---
 
 <!doctype html>
@@ -26,6 +29,7 @@ const { title, preview = false } = Astro.props;
   <body class="font-inter">
     <slot />
     <ContactFormSection />
+    <Footer socialLinks={socialLinks} />
     <VisualEditing enabled={true} />
     <script>
       import { Observer } from 'tailwindcss-intersect';

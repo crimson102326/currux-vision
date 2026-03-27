@@ -37,6 +37,9 @@
   --color-nav-btn: rgba(39, 39, 39, 0.9);
   --color-surface-alt: #F7F7F7;
   --color-contact-card: #f1473b;
+  --color-footer-bg: #3D4654;
+  --color-footer-text: #B0B8C4;
+  --color-footer-heading: #FFFFFF;
 }
 
 :root {
