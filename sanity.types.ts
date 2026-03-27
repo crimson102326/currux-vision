@@ -15,21 +15,58 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
-export type ContactPage = {
+export type TechnicalResourcesPage = {
   _id: string;
-  _type: "contactPage";
+  _type: "technicalResourcesPage";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  backgroundImage: ImageWithAlt;
-  address: string;
-  phone: string;
-  email: string;
-  socialLinks: Array<{
-    platform: "facebook" | "twitter" | "youtube" | "linkedin";
-    url: string;
-    _key: string;
-  }>;
+  hero?: {
+    title: string;
+    description: string;
+  };
+  categories?: Array<
+    {
+      _key: string;
+    } & ResourceCategory
+  >;
+};
+
+export type SalesPortalPage = {
+  _id: string;
+  _type: "salesPortalPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: {
+    title: string;
+    description: string;
+  };
+  categories?: Array<
+    {
+      _key: string;
+    } & ResourceCategory
+  >;
+};
+
+export type ResourceCategory = {
+  _type: "resourceCategory";
+  title: string;
+  description?: string;
+  resources?: Array<
+    {
+      _key: string;
+    } & ResourceCard
+  >;
+};
+
+export type ResourceCard = {
+  _type: "resourceCard";
+  title: string;
+  description: string;
+  linkUrl: string;
+  linkText: string;
+  thumbnail?: ImageWithAlt;
 };
 
 export type SanityImageAssetReference = {
@@ -46,6 +83,23 @@ export type ImageWithAlt = {
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   alt: string;
+};
+
+export type ContactPage = {
+  _id: string;
+  _type: "contactPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  backgroundImage: ImageWithAlt;
+  address: string;
+  phone: string;
+  email: string;
+  socialLinks: Array<{
+    platform: "facebook" | "twitter" | "youtube" | "linkedin";
+    url: string;
+    _key: string;
+  }>;
 };
 
 export type PlatformPage = {
@@ -270,9 +324,13 @@ export type Slug = {
 };
 
 export type AllSanitySchemaTypes =
-  | ContactPage
+  | TechnicalResourcesPage
+  | SalesPortalPage
+  | ResourceCategory
+  | ResourceCard
   | SanityImageAssetReference
   | ImageWithAlt
+  | ContactPage
   | PlatformPage
   | HomePage
   | FeatureCard
@@ -395,6 +453,60 @@ export type PlatformPageQueryResult = {
   } | null;
 } | null;
 
+// Source: src/lib/sanity/sales-portal-page.ts
+// Variable: salesPortalPageQuery
+// Query: *[_type == "salesPortalPage" && _id == "salesPortalPage"][0]{  hero{    title,    description  },  "categories": categories[]{    title,    description,    "resources": resources[]{      title,      description,      linkUrl,      linkText,      "thumbnailSrc": thumbnail.asset->url,      "thumbnailAlt": thumbnail.alt    }  }}
+export type SalesPortalPageQueryResult = {
+  hero: {
+    title: string;
+    description: string;
+  } | null;
+  categories: Array<{
+    title: string;
+    description: string | null;
+    resources: Array<{
+      title: string;
+      description: string;
+      linkUrl: string;
+      linkText: string;
+      thumbnailSrc: string | null;
+      thumbnailAlt: string | null;
+    }> | null;
+  }> | null;
+} | null;
+
+// Source: src/lib/sanity/social-links.ts
+// Variable: socialLinksQuery
+// Query: *[_type == "contactPage" && _id == "contactPage"][0]{  "socialLinks": socialLinks[]{    platform,    url  }}
+export type SocialLinksQueryResult = {
+  socialLinks: Array<{
+    platform: "facebook" | "linkedin" | "twitter" | "youtube";
+    url: string;
+  }>;
+} | null;
+
+// Source: src/lib/sanity/technical-resources-page.ts
+// Variable: technicalResourcesPageQuery
+// Query: *[_type == "technicalResourcesPage" && _id == "technicalResourcesPage"][0]{  hero{    title,    description  },  "categories": categories[]{    title,    description,    "resources": resources[]{      title,      description,      linkUrl,      linkText,      "thumbnailSrc": thumbnail.asset->url,      "thumbnailAlt": thumbnail.alt    }  }}
+export type TechnicalResourcesPageQueryResult = {
+  hero: {
+    title: string;
+    description: string;
+  } | null;
+  categories: Array<{
+    title: string;
+    description: string | null;
+    resources: Array<{
+      title: string;
+      description: string;
+      linkUrl: string;
+      linkText: string;
+      thumbnailSrc: string | null;
+      thumbnailAlt: string | null;
+    }> | null;
+  }> | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -402,5 +514,8 @@ declare module "@sanity/client" {
     '*[_type == "contactPage" && _id == "contactPage"][0]{\n  backgroundImage{\n    "imageSrc": asset->url,\n    "imageAlt": alt\n  },\n  address,\n  phone,\n  email,\n  "socialLinks": socialLinks[]{\n    platform,\n    url\n  }\n}': ContactPageQueryResult;
     '*[_type == "homePage" && _id == "homePage"][0]{\n  hero{\n    title,\n    subtitle,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "valueCards": valueCards[]{\n    title,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  ctaSection{\n    headline,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  trainingSection{\n    videoIds\n  },\n  fieldSection{\n    title,\n    subtitle\n  },\n  "solutionCards": solutionCards[]{\n    title,\n    description\n  },\n  "featureCards": featureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  }\n}': HomePageQueryResult;
     '*[_type == "platformPage" && _id == "platformPage"][0]{\n  hero{\n    title,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "featureCards": featureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  modulesSection{\n    title,\n    subtitle,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "moduleCards": moduleCards[]{\n    title,\n    description\n  },\n  "additionalFeatureCards": additionalFeatureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  trainingSection{\n    title,\n    subtitle,\n    videoIds\n  }\n}': PlatformPageQueryResult;
+    '*[_type == "salesPortalPage" && _id == "salesPortalPage"][0]{\n  hero{\n    title,\n    description\n  },\n  "categories": categories[]{\n    title,\n    description,\n    "resources": resources[]{\n      title,\n      description,\n      linkUrl,\n      linkText,\n      "thumbnailSrc": thumbnail.asset->url,\n      "thumbnailAlt": thumbnail.alt\n    }\n  }\n}': SalesPortalPageQueryResult;
+    '*[_type == "contactPage" && _id == "contactPage"][0]{\n  "socialLinks": socialLinks[]{\n    platform,\n    url\n  }\n}': SocialLinksQueryResult;
+    '*[_type == "technicalResourcesPage" && _id == "technicalResourcesPage"][0]{\n  hero{\n    title,\n    description\n  },\n  "categories": categories[]{\n    title,\n    description,\n    "resources": resources[]{\n      title,\n      description,\n      linkUrl,\n      linkText,\n      "thumbnailSrc": thumbnail.asset->url,\n      "thumbnailAlt": thumbnail.alt\n    }\n  }\n}': TechnicalResourcesPageQueryResult;
   }
 }

@@ -1,0 +1,22 @@
+---
+import HeroTitle from '@/components/HeroTitle.astro';
+import HeroDescription from '@/components/HeroDescription.astro';
+import PortalResources from '@/components/PortalResources';
+import type { SalesPortalPageContent } from '@/lib/sanity/sales-portal-page';
+import type { TechnicalResourcesPageContent } from '@/lib/sanity/technical-resources-page';
+
+type PortalPageContent = SalesPortalPageContent | TechnicalResourcesPageContent;
+
+interface Props {
+  content: PortalPageContent;
+}
+
+const { content } = Astro.props;
+---
+
+<div class="mx-auto max-w-[1280px] pt-[clamp(40px,5vw,80px)] pb-[clamp(20px,3vw,40px)] text-center motion-preset-blur-up-sm motion-duration-700">
+  <HeroTitle text={content.hero?.title ?? ''} />
+  <HeroDescription text={content.hero?.description ?? ''} />
+</div>
+
+<PortalResources categories={content.categories} client:load />

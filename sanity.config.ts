@@ -5,9 +5,18 @@ import {structureTool} from 'sanity/structure'
 import {contactPageSchemaTypes} from './src/lib/sanity/studio/schema-types/contact-page'
 import {homePageSchemaTypes} from './src/lib/sanity/studio/schema-types/home-page'
 import {platformPageSchemaTypes} from './src/lib/sanity/studio/schema-types/platform-page'
+import {portalSharedSchemaTypes} from './src/lib/sanity/studio/schema-types/portal-shared'
+import {salesPortalPageSchemaTypes} from './src/lib/sanity/studio/schema-types/sales-portal-page'
+import {technicalResourcesPageSchemaTypes} from './src/lib/sanity/studio/schema-types/technical-resources-page'
 import {parsePublicSanityEnv, studioBasePath} from './sanity.shared.js'
 
-const singletonTypes = new Set(['homePage', 'platformPage', 'contactPage'])
+const singletonTypes = new Set([
+  'homePage',
+  'platformPage',
+  'contactPage',
+  'salesPortalPage',
+  'technicalResourcesPage',
+])
 const useProcessEnv =
   typeof process !== 'undefined' && Boolean(process.env.PUBLIC_SANITY_PROJECT_ID)
 const publicEnvSource = useProcessEnv ? process.env : import.meta.env
@@ -56,6 +65,32 @@ const presentationLocations = {
       ],
     }),
   }),
+  salesPortalPage: defineLocations({
+    select: {
+      title: 'hero.title',
+    },
+    resolve: (document) => ({
+      locations: [
+        {
+          title: document?.title ?? 'Sales Portal',
+          href: '/sales-portal',
+        },
+      ],
+    }),
+  }),
+  technicalResourcesPage: defineLocations({
+    select: {
+      title: 'hero.title',
+    },
+    resolve: (document) => ({
+      locations: [
+        {
+          title: document?.title ?? 'Technical Resources',
+          href: '/technical-resources',
+        },
+      ],
+    }),
+  }),
 }
 
 export default defineConfig({
@@ -82,6 +117,18 @@ export default defineConfig({
               .title('Contact Page')
               .id('contactPage')
               .child(S.document().schemaType('contactPage').documentId('contactPage')),
+            S.listItem()
+              .title('Sales Portal')
+              .id('salesPortalPage')
+              .child(S.document().schemaType('salesPortalPage').documentId('salesPortalPage')),
+            S.listItem()
+              .title('Technical Resources')
+              .id('technicalResourcesPage')
+              .child(
+                S.document()
+                  .schemaType('technicalResourcesPage')
+                  .documentId('technicalResourcesPage'),
+              ),
           ]),
     }),
     presentationTool({
@@ -98,7 +145,14 @@ export default defineConfig({
     }),
   ],
   schema: {
-    types: [...homePageSchemaTypes, ...platformPageSchemaTypes, ...contactPageSchemaTypes],
+    types: [
+      ...homePageSchemaTypes,
+      ...platformPageSchemaTypes,
+      ...contactPageSchemaTypes,
+      ...portalSharedSchemaTypes,
+      ...salesPortalPageSchemaTypes,
+      ...technicalResourcesPageSchemaTypes,
+    ],
   },
   document: {
     actions: (prev, context) =>
