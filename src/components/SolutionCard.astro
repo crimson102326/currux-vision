@@ -1,4 +1,6 @@
 ---
+import Card from './Card.astro';
+
 interface Props {
   title: string;
   description: string;
@@ -8,11 +10,14 @@ interface Props {
 const { title, description, delay = 0 } = Astro.props;
 ---
 
-<div style={`--item-delay: ${delay}ms`} class="opacity-0 intersect:opacity-100 flex-1 min-h-[320px] rounded-2xl bg-surface p-8 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]">
+<Card
+  style={`--item-delay: ${delay}ms`}
+  className="opacity-0 intersect:opacity-100 flex-1 min-h-[320px] p-8 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]"
+>
   <h3 class="font-inter font-medium text-[32px] leading-none tracking-[-0.02em] text-heading">
     {title}
   </h3>
   <p class="mt-4 font-inter font-normal text-[18px] leading-[120%] tracking-[-0.04em] text-body-warm">
     {description}
   </p>
-</div>
+</Card>

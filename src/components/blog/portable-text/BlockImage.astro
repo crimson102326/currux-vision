@@ -1,0 +1,16 @@
+---
+import { cleanStega } from '@/lib/sanity/client';
+
+const { node } = Astro.props;
+const url = cleanStega(node.url);
+const alt = node.alt ?? '';
+---
+
+<figure class="my-8">
+  <img src={url} alt={alt} class="w-full rounded-2xl" />
+  {alt && (
+    <figcaption class="mt-2 text-center text-[14px] text-heading-light">
+      {alt}
+    </figcaption>
+  )}
+</figure>

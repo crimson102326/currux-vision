@@ -1,0 +1,22 @@
+---
+export const prerender = false;
+
+import BlogListingContent from '@/components/blog/BlogListingContent.astro';
+import PreviewBanner from '@/components/PreviewBanner.astro';
+import Navbar from '@/components/Navbar.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getBlogPageContent, getBlogPosts } from '@/lib/sanity/blog';
+import { isPreviewEnabled } from '@/lib/sanity/preview';
+
+const preview = isPreviewEnabled(Astro.cookies);
+const [pageContent, posts] = await Promise.all([
+  getBlogPageContent({ preview }),
+  getBlogPosts({ preview }),
+]);
+---
+
+<Layout title="Blog — Currux Vision" preview={preview}>
+  <Navbar />
+  {preview && <PreviewBanner />}
+  <BlogListingContent content={pageContent} posts={posts} />
+</Layout>

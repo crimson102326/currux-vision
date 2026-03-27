@@ -1,0 +1,29 @@
+---
+export const prerender = false;
+
+import BlogPostContent from '@/components/blog/BlogPostContent.astro';
+import PreviewBanner from '@/components/PreviewBanner.astro';
+import Navbar from '@/components/Navbar.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getBlogPostBySlug } from '@/lib/sanity/blog';
+import { isPreviewEnabled } from '@/lib/sanity/preview';
+
+const { slug } = Astro.params;
+
+if (!slug) {
+  return Astro.redirect('/blog');
+}
+
+const preview = isPreviewEnabled(Astro.cookies);
+const post = await getBlogPostBySlug(slug, { preview });
+
+if (!post) {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+---
+
+<Layout title={`${post.title} — Currux Vision`} preview={preview}>
+  <Navbar />
+  {preview && <PreviewBanner />}
+  <BlogPostContent post={post} />
+</Layout>

@@ -2,6 +2,8 @@ import {defineConfig} from 'sanity'
 import {defineLocations, presentationTool} from 'sanity/presentation'
 import {structureTool} from 'sanity/structure'
 
+import {blogPageSchemaTypes} from './src/lib/sanity/studio/schema-types/blog-page'
+import {blogPostSchemaTypes} from './src/lib/sanity/studio/schema-types/blog-post'
 import {contactPageSchemaTypes} from './src/lib/sanity/studio/schema-types/contact-page'
 import {homePageSchemaTypes} from './src/lib/sanity/studio/schema-types/home-page'
 import {platformPageSchemaTypes} from './src/lib/sanity/studio/schema-types/platform-page'
@@ -16,6 +18,7 @@ const singletonTypes = new Set([
   'contactPage',
   'salesPortalPage',
   'technicalResourcesPage',
+  'blogPage',
 ])
 const useProcessEnv =
   typeof process !== 'undefined' && Boolean(process.env.PUBLIC_SANITY_PROJECT_ID)
@@ -91,6 +94,19 @@ const presentationLocations = {
       ],
     }),
   }),
+  blogPage: defineLocations({
+    select: {
+      title: 'hero.title',
+    },
+    resolve: (document) => ({
+      locations: [
+        {
+          title: document?.title ?? 'Blog',
+          href: '/blog',
+        },
+      ],
+    }),
+  }),
 }
 
 export default defineConfig({
@@ -129,6 +145,12 @@ export default defineConfig({
                   .schemaType('technicalResourcesPage')
                   .documentId('technicalResourcesPage'),
               ),
+            S.divider(),
+            S.listItem()
+              .title('Blog Page')
+              .id('blogPage')
+              .child(S.document().schemaType('blogPage').documentId('blogPage')),
+            S.documentTypeListItem('blogPost').title('Blog Posts'),
           ]),
     }),
     presentationTool({
@@ -152,6 +174,8 @@ export default defineConfig({
       ...portalSharedSchemaTypes,
       ...salesPortalPageSchemaTypes,
       ...technicalResourcesPageSchemaTypes,
+      ...blogPageSchemaTypes,
+      ...blogPostSchemaTypes,
     ],
   },
   document: {

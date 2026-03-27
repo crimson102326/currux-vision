@@ -1,0 +1,32 @@
+---
+import type { BlogPageContent, BlogPostSummary } from '@/lib/sanity/blog';
+import HeroTitle from '@/components/HeroTitle.astro';
+import HeroDescription from '@/components/HeroDescription.astro';
+import BlogPostCard from './BlogPostCard.astro';
+
+interface Props {
+  content: BlogPageContent;
+  posts: BlogPostSummary[];
+}
+
+const { content, posts } = Astro.props;
+---
+
+<div class="mx-auto max-w-[1280px] pt-[clamp(40px,5vw,80px)] pb-[clamp(20px,3vw,40px)] text-center">
+  <HeroTitle text={content.hero.title} />
+  {content.hero.description && (
+    <HeroDescription text={content.hero.description} />
+  )}
+</div>
+
+<div class="mx-auto max-w-[1280px] px-6 pb-[clamp(40px,5vw,80px)]">
+  {posts.length > 0 ? (
+    <div class="grid grid-cols-3 gap-8">
+      {posts.map((post) => (
+        <BlogPostCard post={post} />
+      ))}
+    </div>
+  ) : (
+    <p class="text-center text-[18px] text-heading-light">No posts yet.</p>
+  )}
+</div>

@@ -4,6 +4,7 @@ const navLinks = [
   { label: 'Sales Portal', href: '/sales-portal' },
   { label: 'Technical Resources', href: '/technical-resources' },
   { label: 'About', href: '#about' },
+  { label: 'Blog', href: '/blog' },
 ];
 ---
 
@@ -15,7 +16,7 @@ const navLinks = [
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="text-[20px] font-normal tracking-[-0.01em] text-nav-text transition-opacity hover:opacity-70"
+          class="text-[16px] font-normal tracking-[-0.01em] text-nav-text transition-opacity hover:opacity-70"
         >
           {link.label}
         </a>

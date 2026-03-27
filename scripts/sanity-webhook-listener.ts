@@ -26,6 +26,8 @@ const contentDocumentTypes = new Set([
   'contactPage',
   'salesPortalPage',
   'technicalResourcesPage',
+  'blogPage',
+  'blogPost',
 ])
 const maxSeenEntries = 512
 const maxSeenAgeMs = 7 * 24 * 60 * 60 * 1000

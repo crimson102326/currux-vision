@@ -11,7 +11,12 @@ type Resource = NonNullable<NonNullable<Category['resources']>[number]>
 
 function ResourceCard({ resource }: { resource: Resource }) {
   return (
-    <div className="flex flex-col rounded-2xl bg-surface p-8">
+    <a
+      href={resource.linkUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex flex-col rounded-2xl border border-border-light bg-surface p-8 transition-shadow hover:shadow-md"
+    >
       {resource.thumbnailSrc ? (
         <img
           src={resource.thumbnailSrc}
@@ -34,18 +39,13 @@ function ResourceCard({ resource }: { resource: Resource }) {
         {resource.description}
       </p>
 
-      <a
-        href={resource.linkUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 inline-flex items-center gap-2 font-inter font-medium text-[16px] text-heading transition-opacity hover:opacity-70"
-      >
+      <span className="mt-6 inline-flex items-center gap-2 font-inter font-medium text-[16px] text-heading">
         {resource.linkText}
         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
         </svg>
-      </a>
-    </div>
+      </span>
+    </a>
   )
 }
 

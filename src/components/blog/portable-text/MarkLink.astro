@@ -1,0 +1,16 @@
+---
+import { cleanStega } from '@/lib/sanity/client';
+
+const { node } = Astro.props;
+const href = cleanStega(node.markDef?.href ?? '');
+const isExternal = href.startsWith('http') || href.startsWith('mailto:');
+---
+
+<a
+  href={href}
+  class="text-heading underline underline-offset-4 transition-opacity hover:opacity-70"
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+</a>

@@ -15,6 +15,94 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type BlogPost = {
+  _id: string;
+  _type: "blogPost";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  postKind: "article" | "external";
+  published: boolean;
+  publishedAt?: string;
+  externalUrl?: string;
+  slug?: Slug;
+  excerpt?: string;
+  coverImage?: ImageWithAlt;
+  body?: BlockContent;
+};
+
+export type BlockContent = Array<
+  | {
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }
+  | ({
+      _key: string;
+    } & PortableTextImage)
+>;
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type ImageWithAlt = {
+  _type: "imageWithAlt";
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
+};
+
+export type PortableTextImage = {
+  _type: "portableTextImage";
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
 export type TechnicalResourcesPage = {
   _id: string;
   _type: "technicalResourcesPage";
@@ -67,22 +155,6 @@ export type ResourceCard = {
   linkUrl: string;
   linkText: string;
   thumbnail?: ImageWithAlt;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
-
-export type ImageWithAlt = {
-  _type: "imageWithAlt";
-  asset?: SanityImageAssetReference;
-  media?: unknown;
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  alt: string;
 };
 
 export type ContactPage = {
@@ -204,22 +276,6 @@ export type ValueCard = {
   image: ImageWithAlt;
 };
 
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -317,27 +373,25 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type AllSanitySchemaTypes =
+  | BlogPost
+  | BlockContent
+  | SanityImageAssetReference
+  | ImageWithAlt
+  | Slug
+  | PortableTextImage
+  | SanityImageCrop
+  | SanityImageHotspot
   | TechnicalResourcesPage
   | SalesPortalPage
   | ResourceCategory
   | ResourceCard
-  | SanityImageAssetReference
-  | ImageWithAlt
   | ContactPage
   | PlatformPage
   | HomePage
   | FeatureCard
   | SolutionCard
   | ValueCard
-  | SanityImageCrop
-  | SanityImageHotspot
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -345,8 +399,64 @@ export type AllSanitySchemaTypes =
   | SanityFileAsset
   | SanityAssetSourceData
   | SanityImageAsset
-  | Geopoint
-  | Slug;
+  | Geopoint;
+
+// Source: src/lib/sanity/blog.ts
+// Variable: blogPostsQuery
+// Query: *[_type == "blogPost" && published == true] | order(publishedAt desc) {  title,  postKind,  publishedAt,  "slug": slug.current,  excerpt,  externalUrl,  "coverImageSrc": coverImage.asset->url,  "coverImageAlt": coverImage.alt}
+export type BlogPostsQueryResult = Array<{
+  title: string;
+  postKind: "article" | "external";
+  publishedAt: string | null;
+  slug: string | null;
+  excerpt: string | null;
+  externalUrl: string | null;
+  coverImageSrc: string | null;
+  coverImageAlt: string | null;
+}>;
+
+// Source: src/lib/sanity/blog.ts
+// Variable: blogPostBySlugQuery
+// Query: *[_type == "blogPost" && published == true && postKind == "article" && slug.current == $slug][0] {  title,  postKind,  publishedAt,  "slug": slug.current,  excerpt,  "coverImageSrc": coverImage.asset->url,  "coverImageAlt": coverImage.alt,  body[]{    ...,    _type == "portableTextImage" => {      ...,      "url": asset->url,      alt    }  }}
+export type BlogPostBySlugQueryResult = {
+  title: string;
+  postKind: "article" | "external";
+  publishedAt: string | null;
+  slug: string | null;
+  excerpt: string | null;
+  coverImageSrc: string | null;
+  coverImageAlt: string | null;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        _key: string;
+        _type: "portableTextImage";
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt: string;
+        url: string | null;
+      }
+  > | null;
+} | null;
 
 // Source: src/lib/sanity/contact-page.ts
 // Variable: contactPageQuery
@@ -511,6 +621,8 @@ export type TechnicalResourcesPageQueryResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
+    '*[_type == "blogPost" && published == true] | order(publishedAt desc) {\n  title,\n  postKind,\n  publishedAt,\n  "slug": slug.current,\n  excerpt,\n  externalUrl,\n  "coverImageSrc": coverImage.asset->url,\n  "coverImageAlt": coverImage.alt\n}': BlogPostsQueryResult;
+    '*[_type == "blogPost" && published == true && postKind == "article" && slug.current == $slug][0] {\n  title,\n  postKind,\n  publishedAt,\n  "slug": slug.current,\n  excerpt,\n  "coverImageSrc": coverImage.asset->url,\n  "coverImageAlt": coverImage.alt,\n  body[]{\n    ...,\n    _type == "portableTextImage" => {\n      ...,\n      "url": asset->url,\n      alt\n    }\n  }\n}': BlogPostBySlugQueryResult;
     '*[_type == "contactPage" && _id == "contactPage"][0]{\n  backgroundImage{\n    "imageSrc": asset->url,\n    "imageAlt": alt\n  },\n  address,\n  phone,\n  email,\n  "socialLinks": socialLinks[]{\n    platform,\n    url\n  }\n}': ContactPageQueryResult;
     '*[_type == "homePage" && _id == "homePage"][0]{\n  hero{\n    title,\n    subtitle,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "valueCards": valueCards[]{\n    title,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  ctaSection{\n    headline,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  trainingSection{\n    videoIds\n  },\n  fieldSection{\n    title,\n    subtitle\n  },\n  "solutionCards": solutionCards[]{\n    title,\n    description\n  },\n  "featureCards": featureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  }\n}': HomePageQueryResult;
     '*[_type == "platformPage" && _id == "platformPage"][0]{\n  hero{\n    title,\n    description,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "featureCards": featureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  modulesSection{\n    title,\n    subtitle,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  "moduleCards": moduleCards[]{\n    title,\n    description\n  },\n  "additionalFeatureCards": additionalFeatureCards[]{\n    title,\n    description,\n    buttonLabel,\n    buttonHref,\n    "imageSrc": image.asset->url,\n    "imageAlt": image.alt\n  },\n  trainingSection{\n    title,\n    subtitle,\n    videoIds\n  }\n}': PlatformPageQueryResult;
