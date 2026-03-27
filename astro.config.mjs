@@ -23,6 +23,11 @@ export default defineConfig({
     optimizeDeps: {
       include: ['@sanity/visual-editing/*'],
     },
+    server: {
+      fs: {
+        allow: ['../..'],
+      },
+    },
   },
   integrations: [
     sanity({

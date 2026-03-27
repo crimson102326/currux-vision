@@ -1,0 +1,19 @@
+---
+export const prerender = false;
+
+import Layout from '@/layouts/Layout.astro';
+import Navbar from '@/components/Navbar.astro';
+import PreviewBanner from '@/components/PreviewBanner.astro';
+import PortalPageContent from '@/components/PortalPageContent.astro';
+import { getTechnicalResourcesPageContent } from '@/lib/sanity/technical-resources-page';
+import { isPreviewEnabled } from '@/lib/sanity/preview';
+
+const preview = isPreviewEnabled(Astro.cookies);
+const content = await getTechnicalResourcesPageContent({ preview });
+---
+
+<Layout title="Technical Resources — Currux Vision" preview={preview}>
+  <Navbar />
+  {preview && <PreviewBanner />}
+  <PortalPageContent content={content} />
+</Layout>
