@@ -9,6 +9,6 @@ interface Props {
 const { text, className } = Astro.props;
 ---
 
-<p class={cn('mx-auto mt-8 max-w-[700px] text-[20px] font-medium tracking-[-0.03em] text-body-warm', className)}>
+<p class={cn('mx-auto mt-8 max-w-[700px] text-[clamp(16px,1.2vw,18px)] font-medium tracking-[-0.03em] text-body-warm', className)}>
   {text}
 </p>

@@ -4,6 +4,7 @@ import '@fontsource-variable/montserrat';
 import '@fontsource-variable/source-serif-4';
 import '../styles/globals.css';
 import { VisualEditing } from '@sanity/astro/visual-editing';
+import ContactFormSection from '@/components/ContactFormSection.astro';
 
 interface Props {
   title: string;
@@ -24,6 +25,7 @@ const { title, preview = false } = Astro.props;
   </head>
   <body class="font-inter">
     <slot />
+    <ContactFormSection />
     <VisualEditing enabled={true} />
     <script>
       import { Observer } from 'tailwindcss-intersect';

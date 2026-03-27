@@ -9,19 +9,19 @@ interface Props {
   alt?: string;
 }
 
-const { title, description, imageSrc, imageWidth = 306, imageHeight = 200, delay = 0, alt = '' } = Astro.props;
+const { title, description, imageSrc, imageWidth = 240, imageHeight = 160, delay = 0, alt = '' } = Astro.props;
 ---
 
-<div style={`--item-delay: ${delay}ms`} class="opacity-0 intersect:opacity-100 w-[386px] rounded-2xl bg-surface p-10 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]">
+<div style={`--item-delay: ${delay}ms`} class="opacity-0 intersect:opacity-100 flex-1 rounded-2xl bg-surface p-8 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]">
   {imageSrc ? (
-    <img src={imageSrc} alt={alt} class="rounded-lg object-cover" style={`width: ${imageWidth}px; height: ${imageHeight}px;`} />
+    <img src={imageSrc} alt={alt} class="mx-auto rounded-lg object-cover" style={`width: ${imageWidth}px; height: ${imageHeight}px;`} />
   ) : (
-    <div class="rounded-lg bg-muted" style={`width: ${imageWidth}px; height: ${imageHeight}px;`}></div>
+    <div class="mx-auto rounded-lg bg-muted" style={`width: ${imageWidth}px; height: ${imageHeight}px;`}></div>
   )}
-  <h3 class="mt-6 font-inter text-[36px] font-medium leading-tight tracking-[-0.02em] text-heading">
+  <h3 class="mt-6 font-inter text-[32px] font-medium leading-tight tracking-[-0.02em] text-heading">
     {title}
   </h3>
-  <p class="mt-4 font-inter text-[20px] font-normal leading-[120%] tracking-[-0.04em] text-body-warm">
+  <p class="mt-4 font-inter text-[18px] font-normal leading-[120%] tracking-[-0.04em] text-body-warm">
     {description}
   </p>
 </div>

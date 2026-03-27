@@ -17,10 +17,10 @@ const { title, description, buttonText, buttonHref = '#', imagePosition = 'right
 <div class:list={["opacity-0 intersect:opacity-100 intersect:motion-duration-700 intersect-once intersect-half", imagePosition === 'right' ? 'intersect:motion-preset-blur-left-md' : 'intersect:motion-preset-blur-right-md']}>
   <div class:list={['flex items-center gap-16 py-[60px] px-16', { 'flex-row-reverse': imagePosition === 'left' }]}>
     <div class="flex-1">
-      <h2 class="font-inter font-semibold text-[48px] leading-[110%] tracking-[-0.02em] text-heading">
+      <h2 class="font-inter font-semibold text-[clamp(30px,3vw,40px)] leading-[110%] tracking-[-0.02em] text-heading">
         {title}
       </h2>
-      <p class="mt-6 font-inter font-medium text-[20px] leading-[145%] tracking-[-0.005em] text-body-warm">
+      <p class="mt-6 font-inter font-medium text-[clamp(15px,1.1vw,17px)] leading-[145%] tracking-[-0.005em] text-body-warm">
         {description}
       </p>
       <PrimaryButton href={buttonHref} text={buttonText} className="mt-8" />

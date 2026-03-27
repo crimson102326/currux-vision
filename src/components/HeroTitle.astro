@@ -9,6 +9,6 @@ interface Props {
 const { text, className } = Astro.props;
 ---
 
-<h1 class={cn('text-[80px] font-normal leading-none tracking-[-0.04em] text-heading', className)}>
+<h1 class={cn('text-[clamp(48px,5vw,72px)] font-normal leading-none tracking-[-0.04em] text-heading', className)}>
   {text}
 </h1>
