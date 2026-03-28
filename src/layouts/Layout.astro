@@ -11,9 +11,10 @@ import { getSocialLinks } from '@/lib/sanity/social-links';
 interface Props {
   title: string;
   preview?: boolean;
+  minimal?: boolean;
 }
 
-const { title, preview = false } = Astro.props;
+const { title, preview = false, minimal = false } = Astro.props;
 const socialLinks = await getSocialLinks({ preview });
 ---
 
@@ -28,7 +29,7 @@ const socialLinks = await getSocialLinks({ preview });
   </head>
   <body class="font-inter">
     <slot />
-    <ContactFormSection />
+    {!minimal && <ContactFormSection />}
     <Footer socialLinks={socialLinks} />
     <VisualEditing enabled={true} />
     <script>

@@ -5,15 +5,42 @@ import Layout from '@/layouts/Layout.astro';
 import Navbar from '@/components/Navbar.astro';
 import PreviewBanner from '@/components/PreviewBanner.astro';
 import PortalPageContent from '@/components/PortalPageContent.astro';
+import PortalPasswordGate from '@/components/PortalPasswordGate.astro';
 import { getSalesPortalPageContent } from '@/lib/sanity/sales-portal-page';
 import { isPreviewEnabled } from '@/lib/sanity/preview';
 
+const COOKIE_NAME = 'portal_access_sales';
+const PASSWORD = 'Cvision@1!';
+
 const preview = isPreviewEnabled(Astro.cookies);
-const content = await getSalesPortalPageContent({ preview });
+let authenticated = Astro.cookies.get(COOKIE_NAME)?.value === 'granted';
+let error = '';
+
+if (Astro.request.method === 'POST') {
+  const formData = await Astro.request.formData();
+  const submitted = formData.get('password');
+
+  if (submitted === PASSWORD) {
+    Astro.cookies.set(COOKIE_NAME, 'granted', {
+      httpOnly: true,
+      path: '/',
+      sameSite: 'lax',
+    });
+    return Astro.redirect(Astro.url.pathname);
+  } else {
+    error = 'Incorrect password. Please try again.';
+  }
+}
+
+const content = authenticated ? await getSalesPortalPageContent({ preview }) : null;
 ---
 
-<Layout title="Sales Portal — Currux Vision" preview={preview}>
+<Layout title="Sales Portal — Currux Vision" preview={preview} minimal={!authenticated}>
   <Navbar />
   {preview && <PreviewBanner />}
-  <PortalPageContent content={content} />
+  {authenticated && content ? (
+    <PortalPageContent content={content} />
+  ) : (
+    <PortalPasswordGate title="Sales Portal" error={error} />
+  )}
 </Layout>
