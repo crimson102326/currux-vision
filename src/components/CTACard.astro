@@ -12,16 +12,16 @@ interface Props {
 const { headline, buttonText = 'Learn More', buttonHref = '#', imageSrc, alt = '' } = Astro.props;
 ---
 
-<div class="opacity-0 intersect:opacity-100 relative h-[539px] intersect:motion-preset-blur-up-sm intersect:motion-duration-700 intersect-once intersect-half">
-  <div class="flex flex-col py-[120px] px-16 gap-8 w-[684px]">
-    <h2 class="font-inter font-semibold text-[48px] leading-[110%] tracking-[-0.02em] text-heading">
+<div class="opacity-0 intersect:opacity-100 relative lg:h-[539px] intersect:motion-preset-blur-up-sm intersect:motion-duration-700 intersect-once intersect-half">
+  <div class="flex flex-col py-10 px-4 md:py-16 md:px-10 lg:py-[120px] lg:px-16 gap-8 w-full lg:w-[684px]">
+    <h2 class="font-inter font-semibold text-[clamp(28px,5vw,48px)] leading-[110%] tracking-[-0.02em] text-heading">
       {headline}
     </h2>
     <PrimaryButton href={buttonHref} text={buttonText} className="w-fit" />
   </div>
   {imageSrc ? (
-    <img src={imageSrc} alt={alt} class="absolute right-0 top-[103px] w-[724px] h-[326px] rounded-lg object-cover" />
+    <img src={imageSrc} alt={alt} class="relative w-full h-[200px] md:h-[260px] lg:absolute lg:right-0 lg:top-[103px] lg:w-[724px] lg:h-[326px] rounded-lg object-cover" />
   ) : (
-    <div class="absolute right-0 top-[103px] w-[724px] h-[326px] rounded-lg bg-muted"></div>
+    <div class="relative w-full h-[200px] md:h-[260px] lg:absolute lg:right-0 lg:top-[103px] lg:w-[724px] lg:h-[326px] rounded-lg bg-muted"></div>
   )}
 </div>

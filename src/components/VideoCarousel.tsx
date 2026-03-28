@@ -26,7 +26,7 @@ function VideoCard({
 }) {
   return (
     <div
-      className="w-full h-[400px] rounded-2xl relative overflow-hidden cursor-pointer group"
+      className="w-full h-[250px] md:h-[400px] rounded-2xl relative overflow-hidden cursor-pointer group"
       onClick={onClick}
     >
       <img
@@ -68,7 +68,7 @@ export default function VideoCarousel({videoIds}: VideoCarouselProps) {
       >
         <CarouselContent>
           {videoIds.map((id) => (
-            <CarouselItem key={id} className="basis-1/2">
+            <CarouselItem key={id} className="basis-full md:basis-1/2">
               <VideoCard
                 videoId={id}
                 onClick={() => setSelectedVideo(id)}
@@ -87,7 +87,7 @@ export default function VideoCarousel({videoIds}: VideoCarouselProps) {
         }}
       >
         <DialogContent
-          className="max-w-6xl sm:max-w-6xl p-0 overflow-hidden bg-black border-none"
+          className="max-w-[95vw] md:max-w-6xl p-0 overflow-hidden bg-black border-none"
           showCloseButton={true}
         >
           <DialogTitle className="sr-only">Video player</DialogTitle>

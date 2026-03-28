@@ -24,7 +24,7 @@ const { content } = Astro.props;
     <slot name="preview" />
 
     <div class="flex min-h-[calc(100vh-130px)] items-center justify-center px-6">
-      <div class="w-[430px] bg-contact-card px-12 py-14 text-center text-white">
+      <div class="w-full max-w-[430px] bg-contact-card px-6 py-10 md:px-12 md:py-14 text-center text-white">
         <h1 class="font-inter text-[28px] font-bold leading-[130%]">
           {content.address}
         </h1>

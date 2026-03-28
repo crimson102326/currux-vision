@@ -12,16 +12,16 @@ interface Props {
 const { content, posts } = Astro.props;
 ---
 
-<div class="mx-auto max-w-[1280px] pt-[clamp(40px,5vw,80px)] pb-[clamp(20px,3vw,40px)] text-center">
+<div class="mx-auto max-w-[1280px] px-4 md:px-6 pt-[clamp(40px,5vw,80px)] pb-[clamp(20px,3vw,40px)] text-center">
   <HeroTitle text={content.hero.title} />
   {content.hero.description && (
     <HeroDescription text={content.hero.description} />
   )}
 </div>
 
-<div class="mx-auto max-w-[1280px] px-6 pb-[clamp(40px,5vw,80px)]">
+<div class="mx-auto max-w-[1280px] px-4 md:px-6 pb-[clamp(40px,5vw,80px)]">
   {posts.length > 0 ? (
-    <div class="grid grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
       {posts.map((post) => (
         <BlogPostCard post={post} />
       ))}

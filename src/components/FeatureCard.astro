@@ -15,7 +15,7 @@ const { title, description, buttonText, buttonHref = '#', imagePosition = 'right
 ---
 
 <div class:list={["opacity-0 intersect:opacity-100 intersect:motion-duration-700 intersect-once intersect-half", imagePosition === 'right' ? 'intersect:motion-preset-blur-left-md' : 'intersect:motion-preset-blur-right-md']}>
-  <div class:list={['flex items-center gap-16 py-[60px] px-16', { 'flex-row-reverse': imagePosition === 'left' }]}>
+  <div class:list={['flex flex-col gap-8 py-8 px-4 md:py-[40px] md:px-8 lg:flex-row lg:items-center lg:gap-16 lg:py-[60px] lg:px-16', { 'lg:flex-row-reverse': imagePosition === 'left' }]}>
     <div class="flex-1">
       <h2 class="font-inter font-semibold text-[clamp(30px,3vw,40px)] leading-[110%] tracking-[-0.02em] text-heading">
         {title}
@@ -27,9 +27,9 @@ const { title, description, buttonText, buttonHref = '#', imagePosition = 'right
     </div>
     <div class="flex-1">
       {imageSrc ? (
-        <img src={imageSrc} alt={alt} class="h-[400px] w-full rounded-2xl object-cover" />
+        <img src={imageSrc} alt={alt} class="h-[250px] md:h-[350px] lg:h-[400px] w-full rounded-2xl object-cover" />
       ) : (
-        <div class="h-[400px] rounded-2xl bg-muted"></div>
+        <div class="h-[250px] md:h-[350px] lg:h-[400px] rounded-2xl bg-muted"></div>
       )}
     </div>
   </div>

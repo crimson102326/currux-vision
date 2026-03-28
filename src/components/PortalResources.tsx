@@ -84,7 +84,7 @@ export default function PortalResources({
   )
 
   return (
-    <div className="mx-auto max-w-[1280px] px-6">
+    <div className="mx-auto max-w-[1280px] px-4 md:px-6">
       <div className="flex flex-col gap-6 pb-[clamp(40px,5vw,80px)]">
         {/* Search + Filter bar */}
         <div className="flex flex-col items-center gap-4">
@@ -162,7 +162,7 @@ export default function PortalResources({
                   {category.description}
                 </p>
               )}
-              <div className="mt-12 grid grid-cols-3 gap-6">
+              <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {category.resources?.map((resource) => (
                   <ResourceCard key={resource.linkUrl} resource={resource} />
                 ))}

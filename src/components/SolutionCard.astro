@@ -12,12 +12,12 @@ const { title, description, delay = 0 } = Astro.props;
 
 <Card
   style={`--item-delay: ${delay}ms`}
-  className="opacity-0 intersect:opacity-100 flex-1 min-h-[320px] p-8 intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]"
+  className="opacity-0 intersect:opacity-100 p-6 md:p-8 md:min-h-[320px] intersect:motion-preset-blur-up-sm intersect:motion-duration-500 intersect-once intersect-half motion-delay-[var(--item-delay)]"
 >
-  <h3 class="font-inter font-medium text-[32px] leading-none tracking-[-0.02em] text-heading">
+  <h3 class="font-inter font-medium text-[clamp(24px,3vw,32px)] leading-none tracking-[-0.02em] text-heading">
     {title}
   </h3>
-  <p class="mt-4 font-inter font-normal text-[18px] leading-[120%] tracking-[-0.04em] text-body-warm">
+  <p class="mt-4 font-inter font-normal text-[clamp(15px,1.2vw,18px)] leading-[120%] tracking-[-0.04em] text-body-warm">
     {description}
   </p>
 </Card>

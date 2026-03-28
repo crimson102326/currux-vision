@@ -8,11 +8,11 @@ const navLinks = [
 ];
 ---
 
-<nav class="motion-opacity-in-0 motion-duration-700 motion-delay-500w-full bg-background">
-  <div class="mx-auto max-w-[1280px] px-6 py-4 flex items-center justify-between  ">
-    <a href="/"><img src="/images/logo.png" alt="Currux Vision" class="h-[95px] w-[95px]" /></a>
+<nav class="relative z-50 motion-opacity-in-0 motion-duration-700 motion-delay-500 w-full bg-background">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-6 py-4 flex items-center justify-between">
+    <a href="/"><img src="/images/logo.png" alt="Currux Vision" class="h-[60px] w-[60px] lg:h-[95px] lg:w-[95px]" /></a>
 
-    <div class="flex items-center gap-8">
+    <div class="hidden lg:flex items-center gap-8">
       {navLinks.map((link) => (
         <a
           href={link.href}
@@ -22,10 +22,54 @@ const navLinks = [
         </a>
       ))}
     </div>
-  
-    <a href="/contact" class="rounded-xl bg-nav-btn px-6 py-3 text-[16px] font-medium text-white transition-opacity hover:opacity-90">
+
+    <a href="/contact" class="hidden lg:inline-flex rounded-xl bg-nav-btn px-6 py-3 text-[16px] font-medium text-white transition-opacity hover:opacity-90">
+      Contact Us
+    </a>
+
+    <button id="mobile-menu-btn" class="lg:hidden flex flex-col items-center justify-center gap-[5px] h-10 w-10 shrink-0" aria-label="Toggle menu">
+      <span class="block h-[2px] w-6 rounded-full bg-nav-text transition-transform" id="menu-line-1"></span>
+      <span class="block h-[2px] w-6 rounded-full bg-nav-text transition-opacity" id="menu-line-2"></span>
+      <span class="block h-[2px] w-6 rounded-full bg-nav-text transition-transform" id="menu-line-3"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden flex-col gap-2 px-4 pb-6 bg-background border-b border-border-light">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class="block py-2 text-[16px] font-normal tracking-[-0.01em] text-nav-text transition-opacity hover:opacity-70"
+      >
+        {link.label}
+      </a>
+    ))}
+    <a href="/contact" class="mt-2 block rounded-xl bg-nav-btn px-6 py-3 text-center text-[16px] font-medium text-white transition-opacity hover:opacity-90">
       Contact Us
     </a>
   </div>
-  
 </nav>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const line1 = document.getElementById('menu-line-1');
+  const line2 = document.getElementById('menu-line-2');
+  const line3 = document.getElementById('menu-line-3');
+
+  btn?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    if (isOpen) {
+      menu?.classList.add('hidden');
+      menu?.classList.remove('flex');
+      line1?.classList.remove('translate-y-[4px]', 'rotate-45');
+      line2?.classList.remove('opacity-0');
+      line3?.classList.remove('-translate-y-[4px]', '-rotate-45');
+    } else {
+      menu?.classList.remove('hidden');
+      menu?.classList.add('flex');
+      line1?.classList.add('translate-y-[4px]', 'rotate-45');
+      line2?.classList.add('opacity-0');
+      line3?.classList.add('-translate-y-[4px]', '-rotate-45');
+    }
+  });
+</script>
