@@ -14,6 +14,9 @@ export default defineConfig({
   adapter: node({
     mode: 'standalone',
   }),
+  security: {
+    checkOrigin: false,
+  },
   server: {
     host: true,
     allowedHosts: ['localhost', '127.0.0.1', '24.199.82.185', 'cloud.curruxvision.com'],
